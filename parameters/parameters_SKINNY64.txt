@@ -1,0 +1,9 @@
+9
+../benchmarks/WordWise/SKINNY64.cl
+w
+truncBPTcryptanalysis
+4
+startRound
+1
+endRound
+10

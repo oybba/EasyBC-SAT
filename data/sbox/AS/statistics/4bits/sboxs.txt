@@ -1,0 +1,405 @@
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 23
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+
+greedy_sun : 
+#constrains : 24
+time : 0s
+
+

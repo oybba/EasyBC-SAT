@@ -1,0 +1,88 @@
+0-th input difference
+00000000 11110010 
+0-th output difference
+00001100 00000011 
+1-th input difference
+00000000 00000000 
+1-th output difference
+00000000 00000000 
+2-th input difference
+00000000 00000000 
+2-th output difference
+00000000 00000000 
+3-th input difference
+00000000 00000000 
+3-th output difference
+00000000 00000000 
+4-th input difference
+00000000 00000000 
+4-th output difference
+00000000 00000000 
+5-th input difference
+00000000 00000000 
+5-th output difference
+00000000 00000000 
+6-th input difference
+00000000 00000000 
+6-th output difference
+00000000 00000000 
+7-th input difference
+00000000 00000000 
+7-th output difference
+00000000 00000000 
+8-th input difference
+00000000 00000000 
+8-th output difference
+00000000 00000000 
+9-th input difference
+00000000 00000000 
+9-th output difference
+00000000 00000000 
+
+M: 
+0-th round
+00000000 00000000 
+1-th round
+00000000 00000000 
+2-th round
+00000000 00000000 
+3-th round
+00000000 00000000 
+4-th round
+00000000 00000000 
+5-th round
+00000000 00000000 
+6-th round
+00000000 00000000 
+7-th round
+00000000 00000000 
+8-th round
+00000000 00000000 
+9-th round
+00000000 00000000 
+10-th round
+11111111 11111111 
+
+truncated differential: 
+0-th round
+???????? ???????? 
+1-th round
+???????? ???????? 
+2-th round
+???????? ???????? 
+3-th round
+???????? ???????? 
+4-th round
+???????? ???????? 
+5-th round
+???????? ???????? 
+6-th round
+???????? ???????? 
+7-th round
+???????? ???????? 
+8-th round
+???????? ???????? 
+9-th round
+???????? ???????? 
+10-th round
+00000000 00000000 

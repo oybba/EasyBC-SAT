@@ -1,0 +1,13 @@
+input difference
+10000100 00100010 
+1-th difference
+11111111 00000000 
+out difference
+11111111 11111011 
+
+ PCounter
+00 00 00 00 
+00 00 00 10 
+
+
+ xorPCounter

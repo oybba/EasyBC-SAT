@@ -1,0 +1,6 @@
+0-th input difference
+11111111 11111111 
+0-th output difference
+11101111 11111111 
+1-th input difference
+11111110 11111111 

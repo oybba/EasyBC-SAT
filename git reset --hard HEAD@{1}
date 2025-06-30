@@ -1,0 +1,10 @@
+[33meccabe5c[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/SATbackup[m[33m, [m[1;32mSATbackup[m[33m)[m HEAD@{0}: merge refs/heads/SATbackup: Fast-forward
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{1}: checkout: moving from Milp-backup to main
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{2}: checkout: moving from main to Milp-backup
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{3}: checkout: moving from SATbackup to main
+[33meccabe5c[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/SATbackup[m[33m, [m[1;32mSATbackup[m[33m)[m HEAD@{4}: commit: 创建欧阳师兄SAT分支
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{5}: checkout: moving from backup-current to SATbackup
+[33m334ae395[m[33m ([m[1;31morigin/backup-current[m[33m, [m[1;32mbackup-current[m[33m)[m HEAD@{6}: checkout: moving from SATbackup to backup-current
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{7}: reset: moving to HEAD
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{8}: checkout: moving from main to SATbackup
+[33mcec257f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/Milp-backup[m[33m, [m[1;32mMilp-backup[m[33m)[m HEAD@{9}: commit: 完善

@@ -1,0 +1,88 @@
+ ***************** FINAL RESULTS ***************** 
+
+Results Of 1 Rounds : 
+	Obj : 0
+	clockTime : 0.005418
+	timeTime : 0
+
+Results Of 2 Rounds : 
+	Obj : 5
+	clockTime : 0.023575
+	timeTime : 0
+
+Results Of 3 Rounds : 
+	Obj : 10
+	clockTime : 0.022071
+	timeTime : 0
+
+Results Of 4 Rounds : 
+	Obj : 15
+	clockTime : 0.309074
+	timeTime : 0
+
+Results Of 5 Rounds : 
+	Obj : 20
+	clockTime : 0.428287
+	timeTime : 0
+
+Results Of 6 Rounds : 
+	Obj : 30
+	clockTime : 0.869992
+	timeTime : 0
+
+Results Of 7 Rounds : 
+	Obj : 35
+	clockTime : 1.29806
+	timeTime : 0
+
+Results Of 8 Rounds : 
+	Obj : 40
+	clockTime : 2.70089
+	timeTime : 1
+
+Results Of 9 Rounds : 
+	Obj : 45
+	clockTime : 4.3007
+	timeTime : 1
+
+Results Of 10 Rounds : 
+	Obj : 50
+	clockTime : 6.55801
+	timeTime : 2
+
+Results Of 11 Rounds : 
+	Obj : 55
+	clockTime : 32.8329
+	timeTime : 9
+
+Results Of 12 Rounds : 
+	Obj : 60
+	clockTime : 44.0882
+	timeTime : 12
+
+Results Of 13 Rounds : 
+	Obj : 65
+	clockTime : 60.4878
+	timeTime : 16
+
+Results Of 14 Rounds : 
+	Obj : 70
+	clockTime : 109.166
+	timeTime : 30
+
+Results Of 15 Rounds : 
+	Obj : 75
+	clockTime : 238.67
+	timeTime : 63
+
+Results Of 16 Rounds : 
+	Obj : 80
+	clockTime : 156.843
+	timeTime : 41
+
+Results Of 17 Rounds : 
+	Obj : 85
+	clockTime : 444.699
+	timeTime : 116
+
+ ***************** FINAL RESULTS ***************** 

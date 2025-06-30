@@ -1,0 +1,15 @@
+logic_cond : 
+#constrains : 19
+time : 181s
+
+
+logic_cond : 
+#constrains : 19
+time : 180s
+
+
+logic_cond : 
+#constrains : 19
+time : 181s
+
+

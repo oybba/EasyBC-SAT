@@ -1,0 +1,14 @@
+0-th input difference
+00101000 00101001 
+0-th output difference
+00100000 00101000 
+1-th input difference
+00100000 00100000 
+1-th output difference
+00000000 00100000 
+2-th input difference
+10000000 00000000 
+2-th output difference
+01000000 10000000 
+3-th input difference
+00010010 01000000 

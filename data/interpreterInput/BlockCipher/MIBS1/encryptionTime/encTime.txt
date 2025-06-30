@@ -1,0 +1,2 @@
+average clock time : 0s
+average time time : 0s

@@ -1,0 +1,609 @@
+Parsing complete
+
+INEQUALITY NUM 42 
+
+totally 930 impossible points
+iteration_count: 1
+iteration_count: 2
+iteration_count: 3
+iteration_count: 4
+iteration_count: 5
+iteration_count: 6
+the number of impossible points : 0
+the results of greedy_sun : 
+4 4 4 4 -1 -1 -1 -1 -5 -10 0 
+0 0 0 -4 1 1 1 1 1 2 0 
+0 0 -4 0 1 1 1 1 1 2 0 
+0 -4 0 0 1 1 1 1 1 2 0 
+-4 0 0 0 1 1 1 1 1 2 0 
+0 0 0 0 -1 -1 -1 -1 -1 -2 4 
+Total num of greedy_sun's results : 6
+Reduction time : 0s
+
+
+*********************** CHECKING START ***********************
+totally 94 possible points
+INEQUALITY NUM 6 
+
+CHECKING inequality 0
+done
+
+CORRECT
+solution set has indentical 94 points
+Elapsed time: 0.000958285s
+*********************** CHECKING OVER! ***********************
+
+
+ **************** CURRENT MAX ROUOND : 1  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/1_round_model.lp
+Reading time = 0.00 seconds
+: 27 rows, 40 columns, 224 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 27 rows, 40 columns and 224 nonzeros
+Model fingerprint: 0xff19d3fc
+Variable types: 0 continuous, 40 integer (40 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 4 rows and 16 columns
+Presolve time: 0.00s
+Presolved: 23 rows, 24 columns, 108 nonzeros
+Variable types: 0 continuous, 24 integer (16 binary)
+Found heuristic solution: objective 0.0000000
+
+Explored 0 nodes (0 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 2  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/2_round_model.lp
+Reading time = 0.00 seconds
+: 51 rows, 64 columns, 408 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 51 rows, 64 columns and 408 nonzeros
+Model fingerprint: 0x04d5a7ab
+Variable types: 0 continuous, 64 integer (64 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 8 rows and 20 columns
+Presolve time: 0.00s
+Presolved: 43 rows, 44 columns, 244 nonzeros
+Variable types: 0 continuous, 44 integer (32 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 43 rows, 44 columns, 244 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 25 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   12    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (25 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 3  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/3_round_model.lp
+Reading time = 0.00 seconds
+: 75 rows, 88 columns, 592 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 75 rows, 88 columns and 592 nonzeros
+Model fingerprint: 0x82bd28a2
+Variable types: 0 continuous, 88 integer (88 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 12 rows and 24 columns
+Presolve time: 0.00s
+Presolved: 63 rows, 64 columns, 380 nonzeros
+Variable types: 0 continuous, 64 integer (48 binary)
+Root relaxation presolved: 63 rows, 64 columns, 380 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 32 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   12    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (32 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 4  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/4_round_model.lp
+Reading time = 0.00 seconds
+: 99 rows, 112 columns, 776 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 99 rows, 112 columns and 776 nonzeros
+Model fingerprint: 0xe7f6c991
+Variable types: 0 continuous, 112 integer (112 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 16 rows and 28 columns
+Presolve time: 0.00s
+Presolved: 83 rows, 84 columns, 516 nonzeros
+Variable types: 0 continuous, 84 integer (64 binary)
+Root relaxation presolved: 83 rows, 84 columns, 516 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 63 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   28    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (63 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 5  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/5_round_model.lp
+Reading time = 0.00 seconds
+: 123 rows, 136 columns, 960 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 123 rows, 136 columns and 960 nonzeros
+Model fingerprint: 0xd2805426
+Variable types: 0 continuous, 136 integer (136 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 20 rows and 32 columns
+Presolve time: 0.00s
+Presolved: 103 rows, 104 columns, 652 nonzeros
+Variable types: 0 continuous, 104 integer (80 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 103 rows, 104 columns, 652 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 68 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   28    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (68 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 6  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/6_round_model.lp
+Reading time = 0.00 seconds
+: 147 rows, 160 columns, 1144 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 147 rows, 160 columns and 1144 nonzeros
+Model fingerprint: 0xe7414ede
+Variable types: 0 continuous, 160 integer (160 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 24 rows and 36 columns
+Presolve time: 0.00s
+Presolved: 123 rows, 124 columns, 788 nonzeros
+Variable types: 0 continuous, 124 integer (96 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 123 rows, 124 columns, 788 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 90 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   44    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (90 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 7  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/7_round_model.lp
+Reading time = 0.00 seconds
+: 171 rows, 184 columns, 1328 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 171 rows, 184 columns and 1328 nonzeros
+Model fingerprint: 0xced582ad
+Variable types: 0 continuous, 184 integer (184 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 28 rows and 40 columns
+Presolve time: 0.00s
+Presolved: 143 rows, 144 columns, 924 nonzeros
+Variable types: 0 continuous, 144 integer (112 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 143 rows, 144 columns, 924 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 95 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   44    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (95 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 8  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/8_round_model.lp
+Reading time = 0.00 seconds
+: 195 rows, 208 columns, 1512 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 195 rows, 208 columns and 1512 nonzeros
+Model fingerprint: 0x21d26c6c
+Variable types: 0 continuous, 208 integer (208 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 32 rows and 44 columns
+Presolve time: 0.00s
+Presolved: 163 rows, 164 columns, 1060 nonzeros
+Variable types: 0 continuous, 164 integer (128 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 163 rows, 164 columns, 1060 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 119 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   58    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (119 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 9  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/9_round_model.lp
+Reading time = 0.00 seconds
+: 219 rows, 232 columns, 1696 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 219 rows, 232 columns and 1696 nonzeros
+Model fingerprint: 0x3614a8fb
+Variable types: 0 continuous, 232 integer (232 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 36 rows and 48 columns
+Presolve time: 0.00s
+Presolved: 183 rows, 184 columns, 1196 nonzeros
+Variable types: 0 continuous, 184 integer (144 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 183 rows, 184 columns, 1196 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 132 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   65    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (132 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 2: 0 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ **************** CURRENT MAX ROUOND : 10  **************** 
+
+Set parameter Threads to value 16
+Set parameter MIPFocus to value 3
+Read LP format model from file ../data/trunBPTdifferential/WordWiseMILP/truncBPTcryptanalysis/models/KLEIN/xor1_greedy_sun/10_round_model.lp
+Reading time = 0.00 seconds
+: 243 rows, 256 columns, 1880 nonzeros
+Set parameter MIPFocus to value 2
+Set parameter TimeLimit to value 86400
+Gurobi Optimizer version 11.0.3 build v11.0.3rc0 (linux64 - "Ubuntu 22.04.3 LTS")
+
+CPU model: AMD EPYC 7543 32-Core Processor, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 16 threads
+
+Warning: Thread count (16) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Optimize a model with 243 rows, 256 columns and 1880 nonzeros
+Model fingerprint: 0x083e63d0
+Variable types: 0 continuous, 256 integer (256 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+01]
+  Objective range  [1e+00, 2e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+Presolve removed 40 rows and 52 columns
+Presolve time: 0.00s
+Presolved: 203 rows, 204 columns, 1332 nonzeros
+Variable types: 0 continuous, 204 integer (160 binary)
+Found heuristic solution: objective 4.0000000
+Root relaxation presolved: 203 rows, 204 columns, 1332 nonzeros
+
+
+Root relaxation: objective 0.000000e+00, 158 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0   68    4.00000    0.00000   100%     -    0s
+H    0     0                       1.0000000    0.00000   100%     -    0s
+H    0     0                       0.0000000    0.00000  0.00%     -    0s
+     0     0    0.00000    0   68    0.00000    0.00000  0.00%     -    0s
+
+Explored 1 nodes (202 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 16 (of 4 available processors)
+
+Solution count 3: 0 1 4 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+***********************************
+      Obj is  : 0
+***********************************
+
+ ***************** FINAL RESULTS ***************** 
+Results Of 1 Rounds : 
+	Obj : 0
+	clockTime : 0.00379
+	timeTime : 0
+
+Results Of 2 Rounds : 
+	Obj : 0
+	clockTime : 0.0024
+	timeTime : 0
+
+Results Of 3 Rounds : 
+	Obj : 0
+	clockTime : 0.003473
+	timeTime : 0
+
+Results Of 4 Rounds : 
+	Obj : 0
+	clockTime : 0.004469
+	timeTime : 0
+
+Results Of 5 Rounds : 
+	Obj : 0
+	clockTime : 0.003684
+	timeTime : 0
+
+Results Of 6 Rounds : 
+	Obj : 0
+	clockTime : 0.004141
+	timeTime : 0
+
+Results Of 7 Rounds : 
+	Obj : 0
+	clockTime : 0.004491
+	timeTime : 0
+
+Results Of 8 Rounds : 
+	Obj : 0
+	clockTime : 0.005072
+	timeTime : 0
+
+Results Of 9 Rounds : 
+	Obj : 0
+	clockTime : 0.00553
+	timeTime : 0
+
+Results Of 10 Rounds : 
+	Obj : 0
+	clockTime : 0.010099
+	timeTime : 0
+
+ ***************** FINAL RESULTS ***************** 
+

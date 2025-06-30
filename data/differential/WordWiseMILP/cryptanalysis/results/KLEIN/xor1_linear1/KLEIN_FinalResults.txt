@@ -1,0 +1,53 @@
+ ***************** FINAL RESULTS ***************** 
+
+Results Of 1 Rounds : 
+	Obj : 1
+	clockTime : 0.008019
+	timeTime : 0
+
+Results Of 2 Rounds : 
+	Obj : 5
+	clockTime : 0.020802
+	timeTime : 0
+
+Results Of 3 Rounds : 
+	Obj : 8
+	clockTime : 0.023461
+	timeTime : 0
+
+Results Of 4 Rounds : 
+	Obj : 15
+	clockTime : 0.037118
+	timeTime : 0
+
+Results Of 5 Rounds : 
+	Obj : 16
+	clockTime : 0.024247
+	timeTime : 0
+
+Results Of 6 Rounds : 
+	Obj : 20
+	clockTime : 0.039517
+	timeTime : 0
+
+Results Of 7 Rounds : 
+	Obj : 23
+	clockTime : 0.062171
+	timeTime : 0
+
+Results Of 8 Rounds : 
+	Obj : 30
+	clockTime : 0.097823
+	timeTime : 0
+
+Results Of 9 Rounds : 
+	Obj : 31
+	clockTime : 0.075802
+	timeTime : 0
+
+Results Of 10 Rounds : 
+	Obj : 35
+	clockTime : 0.10903
+	timeTime : 0
+
+ ***************** FINAL RESULTS ***************** 

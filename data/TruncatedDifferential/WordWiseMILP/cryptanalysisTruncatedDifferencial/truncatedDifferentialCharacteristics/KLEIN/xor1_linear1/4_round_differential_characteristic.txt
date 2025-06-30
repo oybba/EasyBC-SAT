@@ -1,0 +1,40 @@
+0-th input difference
+00001010 10100000 
+0-th output difference
+00100010 00000000 
+1-th input difference
+00000000 00000000 
+1-th output difference
+00000000 00000000 
+2-th input difference
+00000000 00000000 
+2-th output difference
+00000000 00000000 
+3-th input difference
+00000000 00000000 
+3-th output difference
+00000000 00000000 
+
+M: 
+0-th round
+00000000 10000000 
+1-th round
+00000000 00010000 
+2-th round
+00000000 00000010 
+3-th round
+00000000 00010000 
+4-th round
+11111111 11111111 
+
+truncated differential: 
+0-th round
+???????? 1??????? 
+1-th round
+???????? ???0???? 
+2-th round
+???????? ??????0? 
+3-th round
+???????? ???0???? 
+4-th round
+00000000 00000000 

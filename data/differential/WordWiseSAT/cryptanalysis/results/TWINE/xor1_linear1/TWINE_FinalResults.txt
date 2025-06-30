@@ -1,0 +1,24 @@
+ ***************** FINAL RESULTS ***************** 
+
+Results Of 1 Rounds : 
+	Obj : 0
+	clockTime : 0.000654
+	timeTime : 0.016
+
+per_unsat_time 0.016 
+
+Results Of 2 Rounds : 
+	Obj : 1
+	clockTime : 0.00141
+	timeTime : 0.016
+
+per_unsat_time 0.008 0.008 
+
+Results Of 3 Rounds : 
+	Obj : 2
+	clockTime : 0.001623
+	timeTime : 0.017
+
+per_unsat_time 0.008 0.008 
+
+ ***************** FINAL RESULTS ***************** 

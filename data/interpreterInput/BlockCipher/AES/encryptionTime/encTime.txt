@@ -1,0 +1,402 @@
+ ============== test case 0  ============== 
+clock time : 0.005922s
+time time : 0s
+
+ ============== test case 1  ============== 
+clock time : 0.00577s
+time time : 0s
+
+ ============== test case 2  ============== 
+clock time : 0.005728s
+time time : 0s
+
+ ============== test case 3  ============== 
+clock time : 0.005714s
+time time : 0s
+
+ ============== test case 4  ============== 
+clock time : 0.005914s
+time time : 0s
+
+ ============== test case 5  ============== 
+clock time : 0.005813s
+time time : 0s
+
+ ============== test case 6  ============== 
+clock time : 0.005729s
+time time : 0s
+
+ ============== test case 7  ============== 
+clock time : 0.005733s
+time time : 0s
+
+ ============== test case 8  ============== 
+clock time : 0.005765s
+time time : 0s
+
+ ============== test case 9  ============== 
+clock time : 0.00564s
+time time : 0s
+
+ ============== test case 10  ============== 
+clock time : 0.005716s
+time time : 0s
+
+ ============== test case 11  ============== 
+clock time : 0.005649s
+time time : 0s
+
+ ============== test case 12  ============== 
+clock time : 0.005705s
+time time : 0s
+
+ ============== test case 13  ============== 
+clock time : 0.005639s
+time time : 0s
+
+ ============== test case 14  ============== 
+clock time : 0.005682s
+time time : 0s
+
+ ============== test case 15  ============== 
+clock time : 0.005705s
+time time : 0s
+
+ ============== test case 16  ============== 
+clock time : 0.005706s
+time time : 0s
+
+ ============== test case 17  ============== 
+clock time : 0.00573s
+time time : 0s
+
+ ============== test case 18  ============== 
+clock time : 0.005671s
+time time : 0s
+
+ ============== test case 19  ============== 
+clock time : 0.005681s
+time time : 0s
+
+ ============== test case 20  ============== 
+clock time : 0.005659s
+time time : 0s
+
+ ============== test case 21  ============== 
+clock time : 0.005661s
+time time : 0s
+
+ ============== test case 22  ============== 
+clock time : 0.005716s
+time time : 0s
+
+ ============== test case 23  ============== 
+clock time : 0.00576s
+time time : 0s
+
+ ============== test case 24  ============== 
+clock time : 0.005729s
+time time : 0s
+
+ ============== test case 25  ============== 
+clock time : 0.005733s
+time time : 0s
+
+ ============== test case 26  ============== 
+clock time : 0.005751s
+time time : 0s
+
+ ============== test case 27  ============== 
+clock time : 0.005811s
+time time : 0s
+
+ ============== test case 28  ============== 
+clock time : 0.00572s
+time time : 0s
+
+ ============== test case 29  ============== 
+clock time : 0.005729s
+time time : 0s
+
+ ============== test case 30  ============== 
+clock time : 0.005657s
+time time : 0s
+
+ ============== test case 31  ============== 
+clock time : 0.005677s
+time time : 0s
+
+ ============== test case 32  ============== 
+clock time : 0.005665s
+time time : 0s
+
+ ============== test case 33  ============== 
+clock time : 0.005667s
+time time : 0s
+
+ ============== test case 34  ============== 
+clock time : 0.005669s
+time time : 0s
+
+ ============== test case 35  ============== 
+clock time : 0.005642s
+time time : 0s
+
+ ============== test case 36  ============== 
+clock time : 0.005667s
+time time : 0s
+
+ ============== test case 37  ============== 
+clock time : 0.005674s
+time time : 0s
+
+ ============== test case 38  ============== 
+clock time : 0.005687s
+time time : 0s
+
+ ============== test case 39  ============== 
+clock time : 0.005612s
+time time : 0s
+
+ ============== test case 40  ============== 
+clock time : 0.005675s
+time time : 0s
+
+ ============== test case 41  ============== 
+clock time : 0.005724s
+time time : 0s
+
+ ============== test case 42  ============== 
+clock time : 0.005683s
+time time : 0s
+
+ ============== test case 43  ============== 
+clock time : 0.005666s
+time time : 0s
+
+ ============== test case 44  ============== 
+clock time : 0.005845s
+time time : 0s
+
+ ============== test case 45  ============== 
+clock time : 0.005657s
+time time : 0s
+
+ ============== test case 46  ============== 
+clock time : 0.005686s
+time time : 0s
+
+ ============== test case 47  ============== 
+clock time : 0.005714s
+time time : 0s
+
+ ============== test case 48  ============== 
+clock time : 0.005709s
+time time : 0s
+
+ ============== test case 49  ============== 
+clock time : 0.005738s
+time time : 0s
+
+ ============== test case 50  ============== 
+clock time : 0.005717s
+time time : 0s
+
+ ============== test case 51  ============== 
+clock time : 0.005951s
+time time : 0s
+
+ ============== test case 52  ============== 
+clock time : 0.00591s
+time time : 0s
+
+ ============== test case 53  ============== 
+clock time : 0.005792s
+time time : 0s
+
+ ============== test case 54  ============== 
+clock time : 0.005929s
+time time : 0s
+
+ ============== test case 55  ============== 
+clock time : 0.005864s
+time time : 0s
+
+ ============== test case 56  ============== 
+clock time : 0.0143s
+time time : 0s
+
+ ============== test case 57  ============== 
+clock time : 0.005737s
+time time : 0s
+
+ ============== test case 58  ============== 
+clock time : 0.006355s
+time time : 0s
+
+ ============== test case 59  ============== 
+clock time : 0.005783s
+time time : 0s
+
+ ============== test case 60  ============== 
+clock time : 0.005741s
+time time : 0s
+
+ ============== test case 61  ============== 
+clock time : 0.005727s
+time time : 0s
+
+ ============== test case 62  ============== 
+clock time : 0.005692s
+time time : 0s
+
+ ============== test case 63  ============== 
+clock time : 0.00573s
+time time : 0s
+
+ ============== test case 64  ============== 
+clock time : 0.005688s
+time time : 0s
+
+ ============== test case 65  ============== 
+clock time : 0.005927s
+time time : 0s
+
+ ============== test case 66  ============== 
+clock time : 0.005668s
+time time : 0s
+
+ ============== test case 67  ============== 
+clock time : 0.005706s
+time time : 0s
+
+ ============== test case 68  ============== 
+clock time : 0.005791s
+time time : 0s
+
+ ============== test case 69  ============== 
+clock time : 0.005719s
+time time : 0s
+
+ ============== test case 70  ============== 
+clock time : 0.005743s
+time time : 0s
+
+ ============== test case 71  ============== 
+clock time : 0.005668s
+time time : 0s
+
+ ============== test case 72  ============== 
+clock time : 0.00587s
+time time : 0s
+
+ ============== test case 73  ============== 
+clock time : 0.005721s
+time time : 0s
+
+ ============== test case 74  ============== 
+clock time : 0.005694s
+time time : 0s
+
+ ============== test case 75  ============== 
+clock time : 0.005688s
+time time : 0s
+
+ ============== test case 76  ============== 
+clock time : 0.005726s
+time time : 0s
+
+ ============== test case 77  ============== 
+clock time : 0.005765s
+time time : 0s
+
+ ============== test case 78  ============== 
+clock time : 0.005672s
+time time : 0s
+
+ ============== test case 79  ============== 
+clock time : 0.005623s
+time time : 0s
+
+ ============== test case 80  ============== 
+clock time : 0.005658s
+time time : 0s
+
+ ============== test case 81  ============== 
+clock time : 0.00567s
+time time : 0s
+
+ ============== test case 82  ============== 
+clock time : 0.005731s
+time time : 0s
+
+ ============== test case 83  ============== 
+clock time : 0.005786s
+time time : 0s
+
+ ============== test case 84  ============== 
+clock time : 0.005708s
+time time : 0s
+
+ ============== test case 85  ============== 
+clock time : 0.005747s
+time time : 0s
+
+ ============== test case 86  ============== 
+clock time : 0.005717s
+time time : 0s
+
+ ============== test case 87  ============== 
+clock time : 0.005732s
+time time : 0s
+
+ ============== test case 88  ============== 
+clock time : 0.005675s
+time time : 0s
+
+ ============== test case 89  ============== 
+clock time : 0.005682s
+time time : 0s
+
+ ============== test case 90  ============== 
+clock time : 0.005655s
+time time : 0s
+
+ ============== test case 91  ============== 
+clock time : 0.005763s
+time time : 0s
+
+ ============== test case 92  ============== 
+clock time : 0.00574s
+time time : 0s
+
+ ============== test case 93  ============== 
+clock time : 0.005693s
+time time : 0s
+
+ ============== test case 94  ============== 
+clock time : 0.005651s
+time time : 0s
+
+ ============== test case 95  ============== 
+clock time : 0.005821s
+time time : 0s
+
+ ============== test case 96  ============== 
+clock time : 0.005643s
+time time : 0s
+
+ ============== test case 97  ============== 
+clock time : 0.005715s
+time time : 0s
+
+ ============== test case 98  ============== 
+clock time : 0.00573s
+time time : 0s
+
+ ============== test case 99  ============== 
+clock time : 0.005706s
+time time : 0s
+
+average clock time : 0.00581715s
+average time time : 0s

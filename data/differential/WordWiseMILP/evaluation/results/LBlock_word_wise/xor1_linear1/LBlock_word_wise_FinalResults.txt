@@ -1,0 +1,39 @@
+-------------------------- FINAL RESULTS -------------------------- 
+
+***************** Results Of 1 Rounds *****************
+	number of active sboxes : 1
+	clockTime : 0.00364
+	timeTime : 0
+
+	totalRoundClockTime : 0.001776
+	totalRoundTimeTime : 0
+
+
+***************** Results Of 2 Rounds *****************
+	number of active sboxes : 2
+	clockTime : 0.001488
+	timeTime : 0
+
+	totalRoundClockTime : 0
+	totalRoundTimeTime : 0
+
+
+***************** Results Of 3 Rounds *****************
+	number of active sboxes : 3
+	clockTime : 0.001535
+	timeTime : 0
+
+	totalRoundClockTime : 1.58101e-322
+	totalRoundTimeTime : 1.58101e-322
+
+
+***************** Results Of 4 Rounds *****************
+	number of active sboxes : 32716
+	clockTime : 4.91702e-310
+	timeTime : 1.69797e-313
+
+	totalRoundClockTime : 2.42092e-322
+	totalRoundTimeTime : 1.1907e-321
+
+
+ -------------------------- FINAL RESULTS -------------------------- 

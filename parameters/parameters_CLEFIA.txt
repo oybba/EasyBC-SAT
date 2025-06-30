@@ -1,0 +1,9 @@
+9
+../benchmarks/WordWise/CLEFIA.cl
+w
+truncBPTcryptanalysis
+1
+startRound
+1
+endRound
+17

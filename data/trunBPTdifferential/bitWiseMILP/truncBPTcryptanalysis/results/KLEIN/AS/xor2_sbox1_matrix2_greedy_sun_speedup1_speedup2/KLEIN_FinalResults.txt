@@ -1,0 +1,8 @@
+ ***************** FINAL RESULTS ***************** 
+
+Results Of 1 Rounds : 
+	Obj : 1
+	clockTime : 0.02517
+	timeTime : 0
+
+ ***************** FINAL RESULTS ***************** 

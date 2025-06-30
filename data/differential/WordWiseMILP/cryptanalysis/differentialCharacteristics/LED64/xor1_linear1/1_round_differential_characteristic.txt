@@ -1,0 +1,4 @@
+0-th input difference
+00000000 00100000 
+0-th output difference
+10000000 10001000 

@@ -1,0 +1,147 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8
+c g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 -Wall -Wextra -O3 -DNDEBUG
+c Thu Jun 26 00:16:42 CST 2025 Linux st2021ubt-28 6.8.0-60-generic x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 86400 seconds real time (due to '-t 86400')
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '../data/differential/WordWiseSAT/cryptanalysis/models/Piccolo/xor1_linear1/5_round_model_active19.cnf'
+c opening file to read '../data/differential/WordWiseSAT/cryptanalysis/models/Piccolo/xor1_linear1/5_round_model_active19.cnf'
+c found 'p cnf 1597 4803' header
+c parsed 4803 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant irredundant
+c         MB    restarts       trail    variables
+c          level   conflicts       glue      remaining
+c 
+c *  0.00  4  0 0   0    0    0  0% 0 4749 1579 99%
+c {  0.00  5  0 0   0    0    0  0% 0 4749 1579 99%
+c -  0.00  5 626 1   0  301   68 75% 8 4604 1579 99%
+c -  0.01  5 459 2   0  903  359 86% 6 4439 1579 99%
+c }  0.01  5 433 2   8 1001  407 85% 6 4412 1579 99%
+c [  0.01  5  0 2   8 1001  407  0% 0 4412 1579 99%
+c O  0.01  5 26 2   8 1002  408 92% 2 4412 1579 99%
+c -  0.02  5 17 3   8 1803  949 83% 8 4356 1579 99%
+c ]  0.03  5 16 3   9 3001 1897 84% 7 4274 1579 99%
+c {  0.03  5 433 3   9 3001 1897 85% 6 4274 1579 99%
+c -  0.03  5 432 4   9 3005 1438 85% 6 4273 1579 99%
+c F  0.03  5 431 4   9 3007 1438 85% 6 4272 1579 99%
+c s  0.04  5 359 4  12 3183 1510 84% 6 4225 1579 99%
+c v  0.04  5 359 4  12 3183 1510 84% 6 4224 1579 99%
+c e  0.04  5 359 4  12 3183  306 84% 6 3483 640 40%
+c s  0.04  6 359 4  12 3183  293 84% 6 3474 640 40%
+c -  0.06  5 146 5  32 4505 1307 74% 6 3458 640 40%
+c p  0.07  5 120 5  39 5001 2337 77% 6 3456 587 37%
+c #  0.08  5 90 5 128 6007 3202 75% 6 3450 587 37%
+c -  0.08  6 84 6 133 6306 2529 75% 6 3274 587 37%
+c 
+c  seconds  reductions  redundant irredundant
+c         MB    restarts       trail    variables
+c          level   conflicts       glue     remaining
+c 
+c }  0.09  6 73 6 180 7003 3107 74% 6 3273 587 37%
+c [  0.09  6 16 6 180 7003 3107 210% 7 3273 587 37%
+c -  0.11  6 14 7 181 8407 3454 152% 7 3272 587 37%
+c I  0.13  6 12 7 182 10008 4768 127% 7 3272 587 37%
+c -  0.14  6 12 8 183 10808 4263 119% 7 3271 587 37%
+c i  0.17  6 11 8 184 12557 5323 109% 6 3268 582 36%
+c s  0.18  6 11 8 184 12946 5496 107% 6 3146 582 36%
+c v  0.18  6 11 8 184 12946 5496 107% 6 3106 582 36%
+c w  0.18  6 11 8 184 12946 5473 107% 6 3106 582 36%
+c t  0.18  6 11 8 184 12946 5472 107% 6 3106 582 36%
+c s  0.19  6 11 8 184 12946 5428 107% 6 2976 582 36%
+c -  0.20  6 10 9 184 13508 3351 105% 6 2976 582 36%
+c i  0.21  6 10 9 185 14020 3597 103% 6 2976 560 35%
+c i  0.22  6 10 9 185 14538 3901 101% 6 2976 527 33%
+c i  0.22  6 10 9 185 14726 2747 65% 6 2713 501 31%
+c i  0.22  6 10 9 185 14771 2764 65% 6 2713 440 28%
+c i  0.22  6 10 9 185 14804 2780 65% 6 2713 387 24%
+c i  0.22  6 10 9 185 14814 2780 65% 6 2713 318 20%
+c i  0.22  6 10 9 185 14819 2783 65% 6 2713 285 18%
+c ]  0.22  6 10 9 185 14823 2784 65% 6 2713 157 10%
+c 
+c  seconds  reductions   redundant irredundant
+c         MB    restarts        trail    variables
+c          level    conflicts       glue     remaining
+c 
+c 0  0.22  6 10 9 185 14823 2784 65% 6 2713 157 10%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.19   87.84% search
+c         0.14   64.24% stable
+c         0.05   23.40% unstable
+c         0.03   12.13% simplify
+c         0.01    4.22% subsume
+c         0.01    3.83% elim
+c         0.00    2.11% vivify
+c         0.00    1.35% probe
+c         0.00    0.66% parse
+c         0.00    0.29% ternary
+c         0.00    0.17% lucky
+c   =================================
+c         0.22   99.30% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:              2208        14.90 %  of conflicts
+c conflicts:                 14823     67403.31    per second
+c decisions:                 19163     87138.21    per second
+c eliminated:                  939        58.80 %  of all variables
+c fixed:                       501        31.37 %  of all variables
+c learned:                   13668        92.21 %  per conflict
+c learned_lits:             175902       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  25368        14.42 %  learned literals
+c minishrunken:              12992         7.39 %  learned literals
+c otfs:                       1608        10.85 %  of conflict
+c propagations:            1457698         6.63 M  per second
+c reduced:                    3903        26.33 %  per conflict
+c rephased:                      4      3705.75    interval
+c restarts:                    185        80.12    interval
+c stabilizing:                   2        65.20 %  of conflicts
+c subsumed:                   4347        20.30 %  of all clauses
+c strengthened:               4125        19.26 %  of all clauses
+c ternary:                      11         0.20 %  of resolved
+c vivified:                     57         0.27 %  of all clauses
+c weakened:                   3104         2.69    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.22    seconds
+c total real time since initialization:            0.23    seconds
+c maximum resident set size of process:            6.34    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

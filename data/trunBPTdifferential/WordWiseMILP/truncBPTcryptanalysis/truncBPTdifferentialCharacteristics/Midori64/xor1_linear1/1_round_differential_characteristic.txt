@@ -1,0 +1,8 @@
+input difference
+00000001 01000000 
+out difference
+11110000 00000000 
+
+ PCounter
+
+00 00 00 00 

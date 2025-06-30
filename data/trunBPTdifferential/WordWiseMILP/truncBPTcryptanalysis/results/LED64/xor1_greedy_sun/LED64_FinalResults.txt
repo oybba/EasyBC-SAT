@@ -1,0 +1,23 @@
+ ***************** FINAL RESULTS ***************** 
+
+Results Of 1 Rounds : 
+	Obj : 0
+	clockTime : 0.004089
+	timeTime : 0
+
+Results Of 2 Rounds : 
+	Obj : 1
+	clockTime : 0.01938
+	timeTime : 0
+
+Results Of 3 Rounds : 
+	Obj : 2
+	clockTime : 0.736245
+	timeTime : 1
+
+Results Of 4 Rounds : 
+	Obj : 11
+	clockTime : 25.6537
+	timeTime : 7
+
+ ***************** FINAL RESULTS ***************** 

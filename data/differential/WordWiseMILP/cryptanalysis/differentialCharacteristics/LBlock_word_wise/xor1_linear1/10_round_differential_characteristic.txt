@@ -1,0 +1,22 @@
+0-th input difference
+10100000 01111000 
+0-th output difference
+00100001 10100000 
+1-th input difference
+00000000 00100001 
+1-th output difference
+10000100 00000000 
+2-th input difference
+01000001 10000100 
+2-th output difference
+00000000 01000001 
+3-th input difference
+00000101 00000000 
+3-th output difference
+00000011 00000101 
+4-th input difference
+00011110 00000011 
+4-th output difference
+00100001 00011110 
+5-th input difference
+11111010 00100001 

@@ -1,0 +1,20 @@
+input difference
+01100100 11011010 
+1-th difference
+01110110 01110111 
+2-th difference
+11100111 11111110 
+3-th difference
+11111110 11111111 
+4-th difference
+01111111 11111111 
+out difference
+11110111 11111111 
+
+ PCounter
+
+00 00 00 00 
+00 00 00 10 
+00 00 00 00 
+10 00 00 00 
+00 00 00 00 

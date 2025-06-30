@@ -1,0 +1,4 @@
+solving the MILP ../data/differential/WordWiseMILP/cryptanalysis/models/AES_128_128/xor1_linear1/1_round_model.lp
+obj is : 0
+clock time : 0.003208s
+time time : 0s

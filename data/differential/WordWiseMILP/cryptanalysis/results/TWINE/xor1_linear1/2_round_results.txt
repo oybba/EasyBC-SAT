@@ -1,0 +1,52 @@
+solving the MILP ../data/differential/WordWiseMILP/cryptanalysis/models/TWINE/xor1_linear1/2_round_model.lp
+obj is : 1
+clock time : 0.004826s
+time time : 0s
+A1 = 0
+A3 = 0
+A5 = 0
+A7 = 0
+A9 = 0
+A11 = 0
+A13 = 0
+A15 = 0
+A19 = 0
+A17 = 0
+A20 = 0
+A18 = 0
+A23 = 0
+A21 = 0
+A24 = 1
+A22 = 0
+A2 = 0
+A4 = 0
+A6 = 0
+A8 = 0
+A10 = 0
+A12 = 0
+A14 = 0
+A16 = 1
+d1 = 0
+d2 = 0
+d3 = 0
+d4 = 0
+d5 = 0
+d6 = 0
+d7 = 0
+d8 = 1
+A25 = 0
+d9 = 0
+A26 = 0
+d10 = 0
+A27 = 0
+d11 = 0
+A28 = 0
+d12 = 0
+A29 = 0
+d13 = 0
+A30 = 0
+d14 = 0
+A31 = 1
+d15 = 1
+A32 = 0
+d16 = 0
