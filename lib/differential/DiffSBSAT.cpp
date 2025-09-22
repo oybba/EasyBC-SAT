@@ -81,8 +81,8 @@ void DiffSBSAT::MGR() {
             } else if (this->solverch == "incre_bs") {
                 solver_incre_bs();
             } else {
-                solver();
-                //solver_para();
+                //solver();
+                solver_para();
             }
 
 
@@ -839,8 +839,11 @@ void DiffSBSAT::solver_para(){
                                  "-solution.out";
         std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
 
+        //mallob
+        system(("/usr/local/bin/mallob -mono=" + this->modelPath +" -t=16 -satsolver=kcl " + " > " + rasolution).c_str());
 
-        system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
+        //glucose-syrup
+        //system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
         std::string solutionout = this->pathPrefix + "results/" + this->pathSuffix + "SatSolution.out";
         std::string unsolutionout = this->pathPrefix + "results/" + this->pathSuffix + "UnsatSolution.out";
         system(("> " + solutionout).c_str());
