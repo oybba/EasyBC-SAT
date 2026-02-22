@@ -132,23 +132,46 @@ void DiffSATcons::wLinear(std::string path, std::vector<int> inputIdx, std::vect
     scons.close();
 }
 
-void DiffSATcons::wLinear_2(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, std::vector<int>& Matrix,int &ACounter,int &clauseCounter) {
+void DiffSATcons::wLinear_2(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, int branchMin, int branchMax,int &ACounter,int &clauseCounter) {
     std::ofstream scons(path, std::ios::app);
     if (!scons){
         std::cout << "Wrong file path of branch ! " << std::endl;
     } else {
-        int n = inputIdx.size();
-        std::vector<int> vec_nxor;
-        for (int i = 0;i < n;i++) {
-            for (int j = n * i;j < n * (i + 1);j++) {
-                if (Matrix[j] != 0) {
-                    vec_nxor.push_back(inputIdx[j - n * i]);
-                }
-            }
-            n_wxor(path,vec_nxor,outputIdx[i],ACounter,clauseCounter);
-            vec_nxor.clear();
+        PB2CNF pb2cnf;
+        vector<int64_t> weights;
+        vector< int32_t > literals;
+        vector<vector<int32_t>> formula;
+        int newBool = ACounter;
+        ACounter++;
+        for (int i = 0;i < inputIdx.size();i++) {
+            weights.push_back(1);
+            literals.push_back(inputIdx[i]);
+            weights.push_back(1);
+            literals.push_back(outputIdx[i]);
         }
-
+        weights.push_back(-branchMin);
+        literals.push_back(newBool);
+        // branchMin*newbool <=
+        ACounter = pb2cnf.encodeGeq(weights, literals, 0, formula, ACounter) + 1;
+        for (const auto& clause : formula) {
+            for (int32_t lit : clause) scons << lit << " ";
+            scons << "0\n";
+            clauseCounter++;
+        }
+        weights.pop_back();
+        literals.pop_back();
+        // <= branchMax
+        ACounter = pb2cnf.encodeLeq(weights, literals, branchMax, formula, ACounter) + 1;
+        for (const auto& clause : formula) {
+            for (int32_t lit : clause) scons << lit << " ";
+            scons << "0\n";
+            clauseCounter++;
+        }
+        for (int i = 0;i < inputIdx.size();i++) {
+            scons << -inputIdx[i] << " " << newBool << " 0\n";
+            scons << -outputIdx[i] << " " << newBool << " 0\n";
+            clauseCounter += 2;
+        }
 
     }
     scons.close();
@@ -590,42 +613,43 @@ void DiffSATcons::bAdd(std::string path, std::vector<int> inputIdx1, std::vector
         std::cout << "Wrong file path ! " << std::endl;
     } else {
         int n = inputIdx1.size();
+        bXor(path,inputIdx1[0],inputIdx2[0],outputIdx[0],clauseCounter);
 
-        for (int i = 0;i < inputIdx1.size() - 1;i++) {
+        for (int i = 1;i < inputIdx1.size() - 1;i++) {
             scons << inputIdx1[i] << " " << inputIdx2[i] << " -" << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " -" << inputIdx2[i] << " " << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " " << inputIdx2[i] << " " << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " -" << inputIdx2[i] << " -" << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " " << inputIdx2[i] << " " << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " -" << inputIdx2[i] << " -" << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " " << inputIdx2[i] << " -" << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " -" << inputIdx2[i] << " " << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
         }
 
-        bXor(path,inputIdx1[n - 1],inputIdx2[n - 1],outputIdx[n - 1],clauseCounter);
+
 
 
 
@@ -640,50 +664,50 @@ void DiffSATcons::bAdd_dp(std::string path, std::vector<int> inputIdx1, std::vec
     } else {
         int n = inputIdx1.size();
 
-        for (int i = 0;i < inputIdx1.size() - 1;i++) {
+        bXor(path,inputIdx1[0],inputIdx2[0],outputIdx[0],clauseCounter);
+
+        for (int i = 1;i < inputIdx1.size() - 1;i++) {
             scons << inputIdx1[i] << " " << inputIdx2[i] << " -" << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " -" << inputIdx2[i] << " " << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " " << inputIdx2[i] << " " << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " -" << inputIdx2[i] << " -" << outputIdx[i]
-            << " " << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " 0\n";
+            << " " << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " " << inputIdx2[i] << " " << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << inputIdx1[i] << " -" << inputIdx2[i] << " -" << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " " << inputIdx2[i] << " -" << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
 
             scons << -inputIdx1[i] << " -" << inputIdx2[i] << " " << outputIdx[i]
-            << " -" << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " 0\n";
+            << " -" << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " 0\n";
             clauseCounter++;
         }
 
-        bXor(path,inputIdx1[n - 1],inputIdx2[n - 1],outputIdx[n - 1],clauseCounter);
-
-        for (int i = 0;i < inputIdx1.size() - 1;i++) {
+        for (int i = 1;i <= inputIdx1.size() - 1;i++) {
             dp_weight.push_back(xCounter);
 
-            scons << -inputIdx1[i+1] << " " << outputIdx[i+1] << " " << xCounter << " 0\n";
-            scons << inputIdx2[i+1] << " -" << outputIdx[i+1] << " " << xCounter << " 0\n";
-            scons << inputIdx1[i+1] << " -" << inputIdx2[i+1] << " " << xCounter << " 0\n";
-            scons << inputIdx1[i+1] << " " << inputIdx2[i+1] << " " << outputIdx[i+1] << " -" << xCounter << " 0\n";
-            scons << -inputIdx1[i+1] << " -" << inputIdx2[i+1] << " -" << outputIdx[i+1] << " -" << xCounter << " 0\n";
+            scons << -inputIdx1[i-1] << " " << outputIdx[i-1] << " " << xCounter << " 0\n";
+            scons << inputIdx2[i-1] << " -" << outputIdx[i-1] << " " << xCounter << " 0\n";
+            scons << inputIdx1[i-1] << " -" << inputIdx2[i-1] << " " << xCounter << " 0\n";
+            scons << inputIdx1[i-1] << " " << inputIdx2[i-1] << " " << outputIdx[i-1] << " -" << xCounter << " 0\n";
+            scons << -inputIdx1[i-1] << " -" << inputIdx2[i-1] << " -" << outputIdx[i-1] << " -" << xCounter << " 0\n";
 
             clauseCounter += 5;
             xCounter++;

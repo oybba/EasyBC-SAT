@@ -72,6 +72,8 @@ private:
     //权重数组
     std::vector<int> dp_weight;
 
+    std::string method;
+
     int sboxRoundNum = 0;
     int as_low,as_high;
 
@@ -149,6 +151,8 @@ public:
     void setEvaluationSize(int evaluationSize) {this->evaluationSize = evaluationSize;}
 
     void setSolverch(std::string solverch) {this->solverch = solverch;}
+
+    void setMethod(std::string method) {this->method = method;}
     void MGR();
 
     void cryptanalysis();
@@ -198,7 +202,7 @@ public:
 
                 std::string sboxName = iterator->first;
                 //if (this->cipherName != "SKINNY_128_bitwise") {
-                    SboxM sboxM(sboxName, iterator->second, this->mode);
+                    SboxM sboxM(sboxName, iterator->second, this->mode,this->method);
                     this->sboxExtWeighted = sboxM.get_extWeighted();
                     this->sboxMDP = sboxM.getSboxMDP();
                     //std::vector<std::vector<int>> ineq_set = Red::reduction(this->redMode, sboxM);

@@ -524,11 +524,462 @@ std::vector<std::vector<int>> Red::reduction(int chooser, SboxM sboxM) {
             Check::check(sboxM, rtn);
             break;
         }
+         case 8: {
+            auto start_time = std::chrono::high_resolution_clock::now();
+
+            std::string file_path;
+
+            file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/sbox_ineq_red/" +
+                        std::to_string(sboxM.get_sbox_len()) + "bits/" + sboxM.get_name() + "/";
+
+            system(("mkdir -p " + file_path).c_str());
+            system(("rm -rf " + file_path + "*").c_str());
+            std::string file_path_in, file_path_ex, file_path_type;
+            file_path_in = file_path + "include.txt";
+            system(("touch " + file_path_in).c_str());
+            file_path_ex = file_path + "exclude.txt";
+            system(("touch " + file_path_ex).c_str());
+            file_path_type = file_path + "type";
+            system(("touch " + file_path_type).c_str());
+
+            //处理include
+            // 打开输入文件
+            std::ifstream inputFile;
+            if (sboxM.get_mode() == "DC") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/poss_cnf/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name() + ".txt";
+            } else if (sboxM.get_mode() == "AS") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/poss/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name() + ".txt";
+            }
+
+            inputFile.open(file_path, std::ios::in);
+            if (!inputFile.is_open()) {
+                std::cerr << "Failed to open inputFile! include" << std::endl;
+            }
+
+            // 读取 inputFile 的内容
+            std::vector<std::string> lines;
+            std::string line;
+            while (std::getline(inputFile, line)) {
+                // 移除可能的回车符（\r）
+                line.erase(std::remove(line.begin(), line.end(), '\r'), line.end());
+                lines.push_back(line);
+            }
+            inputFile.close();
+
+            // 计算点数和维度
+            int N = lines.size(); // 点数
+            int n = lines.empty() ? 0 : lines[0].length(); // 维度
+            int size = n;
+
+            // 打开输出文件 outputFile
+            std::ofstream outputFile;
+            outputFile.open(file_path_type, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile type!" << std::endl;
+            }
+            outputFile << "explicit binary";
+            outputFile.close();
+
+            outputFile.open(file_path_in, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile include!" << std::endl;
+            }
+
+            // 写入第一行：点数 N 和维度 n
+            outputFile << N << " " << n << std::endl;
+
+            // 写入每行的点，用空格分隔（避免最后一个字符后多出空格）
+            for (const auto &l: lines) {
+                for (size_t i = 0; i < l.length(); ++i) {
+                    outputFile << l[i];
+                    if (i != l.length() - 1) {
+                        // 如果不是最后一个字符，写入空格
+                        outputFile << " ";
+                    }
+                }
+                outputFile << std::endl;
+            }
+
+            outputFile.close();
+
+
+            //处理exclude
+            // 打开输入文件
+            if (sboxM.get_mode() == "DC") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/imposs_cnf/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name()+ ".txt";
+            } else if (sboxM.get_mode() == "AS") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/imposs/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name()+ ".txt";
+            }
+
+            inputFile.open(file_path, std::ios::in);
+            if (!inputFile.is_open()) {
+                std::cerr << "Failed to open inputFile exclude!" << std::endl;
+            }
+
+            // 读取 inputFile 的内容
+            lines.clear();
+            while (std::getline(inputFile, line)) {
+                // 移除可能的回车符（\r）
+                line.erase(std::remove(line.begin(), line.end(), '\r'), line.end());
+                lines.push_back(line);
+            }
+            inputFile.close();
+
+            // 计算点数和维度
+            N = lines.size(); // 点数
+            n = lines.empty() ? 0 : lines[0].length(); // 维度
+
+            // 打开输出文件 outputFile
+
+            outputFile.open(file_path_ex, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile exclude!" << std::endl;
+            }
+
+            // 写入第一行：点数 N 和维度 n
+            outputFile << N << " " << n << std::endl;
+
+            // 写入每行的点，用空格分隔（避免最后一个字符后多出空格）
+            for (const auto &l: lines) {
+                for (size_t i = 0; i < l.length(); ++i) {
+                    outputFile << l[i];
+                    if (i != l.length() - 1) {
+                        // 如果不是最后一个字符，写入空格
+                        outputFile << " ";
+                    }
+                }
+                outputFile << std::endl;
+            }
+
+            outputFile.close();
+            file_path = file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/sbox_ineq_red/" +
+                        std::to_string(sboxM.get_sbox_len()) + "bits/" + sboxM.get_name() + "/";
+            system(("bzip2 -c " + file_path_in + " > " + file_path + "include.bz2").c_str());
+            system(("bzip2 -c " + file_path_ex + " > " + file_path + "exclude.bz2").c_str());
+
+            system(("optimodel.milp " + file_path).c_str());
+
+            // 指定目录和文件名模式
+            std::string directory = file_path; // 替换为你的目录路径
+
+
+            // 查找匹配的文件
+            std::string filename = find_matching_file(directory);
+            if (filename.empty()) {
+                std::cerr << "No matching file found in directory: " << directory << std::endl;
+            }
+
+            std::cout << "Found file: " << filename << std::endl;
+
+            auto end_time = std::chrono::high_resolution_clock::now();
+
+            auto duration =(double) std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count()/1000;
+
+            std::cout << "Ineq redcution time : " << duration << " s" << std::endl;
+            std::cout <<  "\n***************** ineq reduction fininshed  ***************** "    <<std::endl;
+
+            std::string path = filename;
+            std::ifstream file;
+            file.open(path);
+            std::string model, line2;
+
+            // 跳过第一行
+            getline(file, line);
+
+            while (getline(file, line2)) {
+                std::vector<std::string> coffS = utilities::split(line2, " ");
+                std::vector<int> coff;
+                for (auto & j : coffS) {
+                    coff.push_back(std::stoi(j));
+                }
+                rtn.push_back(coff);
+            }
+            file.close();
+            rtn_save(sboxM, rtn, duration, "T8");
+
+            Check::check(sboxM, rtn);
+            break;
+
+
+        }
+        case 9 : {
+            auto start_time = std::chrono::high_resolution_clock::now();
+
+            std::string file_path;
+
+            file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/sbox_cnf_red/" +
+                        std::to_string(sboxM.get_sbox_len()) + "bits/" + sboxM.get_name() + "/";
+
+            system(("mkdir -p " + file_path).c_str());
+            system(("rm -rf " + file_path + "*").c_str());
+            std::string file_path_in, file_path_ex, file_path_type;
+            file_path_in = file_path + "include.txt";
+            system(("touch " + file_path_in).c_str());
+            file_path_ex = file_path + "exclude.txt";
+            system(("touch " + file_path_ex).c_str());
+            file_path_type = file_path + "type";
+            system(("touch " + file_path_type).c_str());
+
+            //处理include
+            // 打开输入文件
+            std::ifstream inputFile;
+            if (sboxM.get_mode() == "DC") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/poss_cnf/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name() + ".txt";
+            } else if (sboxM.get_mode() == "AS") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/poss/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name() + ".txt";
+            }
+
+            inputFile.open(file_path, std::ios::in);
+            if (!inputFile.is_open()) {
+                std::cerr << "Failed to open inputFile! include" << std::endl;
+            }
+
+            // 读取 inputFile 的内容
+            std::vector<std::string> lines;
+            std::string line;
+            while (std::getline(inputFile, line)) {
+                // 移除可能的回车符（\r）
+                line.erase(std::remove(line.begin(), line.end(), '\r'), line.end());
+                lines.push_back(line);
+            }
+            inputFile.close();
+
+            // 计算点数和维度
+            int N = lines.size(); // 点数
+            int n = lines.empty() ? 0 : lines[0].length(); // 维度
+            int size = n;
+
+            // 打开输出文件 outputFile
+            std::ofstream outputFile;
+            outputFile.open(file_path_type, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile type!" << std::endl;
+            }
+            outputFile << "explicit binary";
+            outputFile.close();
+
+            outputFile.open(file_path_in, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile include!" << std::endl;
+            }
+
+            // 写入第一行：点数 N 和维度 n
+            outputFile << N << " " << n << std::endl;
+
+            // 写入每行的点，用空格分隔（避免最后一个字符后多出空格）
+            for (const auto &l: lines) {
+                for (size_t i = 0; i < l.length(); ++i) {
+                    outputFile << l[i];
+                    if (i != l.length() - 1) {
+                        // 如果不是最后一个字符，写入空格
+                        outputFile << " ";
+                    }
+                }
+                outputFile << std::endl;
+            }
+
+            outputFile.close();
+
+
+            //处理exclude
+            // 打开输入文件
+            if (sboxM.get_mode() == "DC") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/imposs_cnf/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name()+ ".txt";
+            } else if (sboxM.get_mode() == "AS") {
+                file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/imposs/" + std::to_string(sboxM.get_sbox_len())  + "bits/" + sboxM.get_name()+ ".txt";
+            }
+
+            inputFile.open(file_path, std::ios::in);
+            if (!inputFile.is_open()) {
+                std::cerr << "Failed to open inputFile exclude!" << std::endl;
+            }
+
+            // 读取 inputFile 的内容
+            lines.clear();
+            while (std::getline(inputFile, line)) {
+                // 移除可能的回车符（\r）
+                line.erase(std::remove(line.begin(), line.end(), '\r'), line.end());
+                lines.push_back(line);
+            }
+            inputFile.close();
+
+            // 计算点数和维度
+            N = lines.size(); // 点数
+            n = lines.empty() ? 0 : lines[0].length(); // 维度
+
+            // 打开输出文件 outputFile
+
+            outputFile.open(file_path_ex, std::ios::out);
+            if (!outputFile.is_open()) {
+                std::cerr << "Failed to create outputFile exclude!" << std::endl;
+            }
+
+            // 写入第一行：点数 N 和维度 n
+            outputFile << N << " " << n << std::endl;
+
+            // 写入每行的点，用空格分隔（避免最后一个字符后多出空格）
+            for (const auto &l: lines) {
+                for (size_t i = 0; i < l.length(); ++i) {
+                    outputFile << l[i];
+                    if (i != l.length() - 1) {
+                        // 如果不是最后一个字符，写入空格
+                        outputFile << " ";
+                    }
+                }
+                outputFile << std::endl;
+            }
+
+            outputFile.close();
+            file_path = file_path = std::string(DPATH) + "sbox/" + sboxM.get_mode() + "/sbox_cnf_red/" +
+                        std::to_string(sboxM.get_sbox_len()) + "bits/" + sboxM.get_name() + "/";
+            system(("bzip2 -c " + file_path_in + " > " + file_path + "include.bz2").c_str());
+            system(("bzip2 -c " + file_path_ex + " > " + file_path + "exclude.bz2").c_str());
+
+            system(("optimodel.boolean " + file_path).c_str());
+
+            // 指定目录和文件名模式
+            std::string directory = file_path; // 替换为你的目录路径
+
+
+            // 查找匹配的文件
+            std::string filename = find_matching_file_cnf(directory);
+            if (filename.empty()) {
+                std::cerr << "No matching file found in directory: " << directory << std::endl;
+            }
+
+            std::cout << "Found file: " << filename << std::endl;
+
+            auto end_time = std::chrono::high_resolution_clock::now();
+
+            auto duration =(double) std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count()/1000;
+
+            std::cout << "Ineq redcution time : " << duration << " s" << std::endl;
+            std::cout <<  "\n***************** ineq reduction fininshed  ***************** "    <<std::endl;
+
+            rtn = read_and_generate_red_cnf(filename, size);
+
+
+            rtn_save(sboxM, rtn, duration, "T3");
+
+            Check::check(sboxM, rtn);
+            break;
+
+        }
         default:
             rtn = greedy_sun(sboxM, ineq_int);
             break;
     }
     return rtn;
+}
+
+
+std::string Red::find_matching_file(const std::string& directory) {
+    std::string opt_file;
+    int min_number = std::numeric_limits<int>::max();
+    std::string result;
+
+    std::regex pattern(R"(ineq\.(\d+)(\.opt|\.source)?)");
+
+    for (const auto& entry : fs::directory_iterator(directory)) {
+        if (!entry.is_regular_file()) continue;
+
+        std::string filename = entry.path().filename().string();
+        std::smatch match;
+
+        if (std::regex_match(filename, match, pattern)) {
+            int number = std::stoi(match[1].str());
+
+            std::string suffix = match[2];
+            if (suffix == ".opt") {
+                // 优先返回 .opt 文件
+                return entry.path().string();
+            } else if (suffix.empty() || suffix != ".source") {
+                // 非 .source 文件，记录最小的数字
+                if (number < min_number) {
+                    min_number = number;
+                    result = entry.path().string();
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+std::string Red::find_matching_file_cnf(const std::string& directory) {
+    std::string opt_file;
+    int min_number = std::numeric_limits<int>::max();
+    std::string result;
+
+    std::regex pattern(R"(cnf\.(\d+)(\.opt|\.source)?)");
+
+    for (const auto& entry : fs::directory_iterator(directory)) {
+        if (!entry.is_regular_file()) continue;
+
+        std::string filename = entry.path().filename().string();
+        std::smatch match;
+
+        if (std::regex_match(filename, match, pattern)) {
+            int number = std::stoi(match[1].str());
+
+            std::string suffix = match[2];
+            if (suffix == ".opt") {
+                // 优先返回 .opt 文件
+                return entry.path().string();
+            } else if (suffix.empty() || suffix != ".source") {
+                // 非 .source 文件，记录最小的数字
+                if (number < min_number) {
+                    min_number = number;
+                    result = entry.path().string();
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+std::vector<std::vector<int>> Red::read_and_generate_red_cnf(const std::string& filename, int size) {
+    std::ifstream inputFile(filename);
+    if (!inputFile.is_open()) {
+        std::cerr << "Failed to open file: " << filename << std::endl;
+        return {};
+    }
+
+    // 读取第一行，获取外层数组大小
+    int outer_size;
+    inputFile >> outer_size;
+
+    // 初始化 red_cnf
+    std::vector<std::vector<int>> red_cnf(outer_size, std::vector<int>(size+1, 0));
+
+    // 跳过第一行后的空行
+    std::string line;
+    std::getline(inputFile, line); // 读取第一行的剩余部分（如果有）
+
+    // 从第二行开始读取文件
+    int row = 0;
+    while (std::getline(inputFile, line)) {
+        int posN = 0;
+        if (line.empty()) continue; // 跳过空行
+
+        std::istringstream iss(line);
+        int value;
+        while (iss >> value) {
+            int index = abs(value) - 1; // 转换为 0-based 索引
+            if (index >= 0 && index < size) {
+                red_cnf[row][index] = (value > 0) ? 1 : -1;
+                if (value < 0) posN++;
+            } else {
+                std::cerr << "Invalid index: " << index << " (value: " << value << ")" << std::endl;
+            }
+        }
+        red_cnf[row][size]  = posN - 1;
+        row++;
+    }
+
+    inputFile.close();
+    return red_cnf;
 }
 
 int Red::branch_num_of_sbox(std::vector<int> sbox) {

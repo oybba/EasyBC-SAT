@@ -26,6 +26,7 @@ private:
     std::string name_;
     std::vector<int> sbox_;
     std::string mode_;
+    std::string method_;
 
     int ddtInputSize_;
     int ddtOutputSize_;
@@ -60,6 +61,7 @@ private:
 
 public:
     SboxM(std::string name, std::vector<int> sbox, std::string mode);
+    SboxM(std::string name, std::vector<int> sbox, std::string mode,std::string method);
     SboxM(std::string name, std::string mode);
 
     void ddt_gen();

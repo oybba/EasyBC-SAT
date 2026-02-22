@@ -29,6 +29,41 @@ SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode) :
     //sbox_cnf_red_2();
 }
 
+
+SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method) :
+    name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)) ,method_(std::move(method)){
+
+    this->ddtInputSize_ = this->sbox_.size();
+    auto tmp = std::max_element(this->sbox_.begin(), this->sbox_.end());
+    this->ddtOutputSize_ = this->sbox_[tmp - this->sbox_.begin()] + 1;
+    this->sboxInputSize_ = int(log2(this->ddtInputSize_));
+    this->sboxOutputSize_ = int(log2(this->ddtOutputSize_));
+
+    if (mode_ == "AS")
+        ddtPath_ = path_ + "AS/";
+    else if (mode_ == "DC")
+        ddtPath_ = path_ + "DC/";
+    path_ = ddtPath_;
+    ddtPath_ += "ddt/";
+    ddt_gen();
+
+    get_ext();
+    pattern_ext();
+    if (method_ == "milp")
+        sage_ext();
+
+    trueTableGen();
+    possBintoHex();
+
+    if (method_ == "sat") {
+        sbox_cnf_red();
+        //sbox_cnf_red_2();
+    }
+
+
+
+}
+
 SboxM::SboxM(std::string name, std::string mode) : name_(std::move(name)), mode_(std::move(mode)) {
     path_ += "/ARX/";
     arxDiff();
@@ -740,6 +775,9 @@ void SboxM::possBintoHex() {
 }
 
 void SboxM::sbox_cnf_red() {
+
+    auto start_time = std::chrono::high_resolution_clock::now();
+
     std::string file_path;
     //使用optimal model
     file_path = path_ + "sbox_cnf_red/" + std::to_string(int(log2(sbox_.size()))) + "bits/"+ name_ +"/";
@@ -871,7 +909,7 @@ void SboxM::sbox_cnf_red() {
     system(("bzip2 -c " + file_path_in + " > " + file_path + "include.bz2").c_str());
     system(("bzip2 -c " + file_path_ex + " > " + file_path + "exclude.bz2").c_str());
 
-    system(("/home/202100300281/optimodel/venv/bin/optimodel.boolean --cnf " + file_path).c_str());
+    system(("optimodel.boolean --cnf " + file_path).c_str());
     //system(("optimodel.boolean --cnf " + file_path).c_str());
 
 
@@ -899,11 +937,24 @@ void SboxM::sbox_cnf_red() {
         }
         std::cout << std::endl;
     }
+
+
+    auto end_time = std::chrono::high_resolution_clock::now();
+
+    auto duration =(double) std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count()/1000;
+
+    std::cout << "CNF redcution time : " << duration << " s" << std::endl;
+    std::cout <<  "\n***************** cnf reduction fininshed  ***************** "    <<std::endl;
+
     this->sboxCnf = red_cnf;
 
 }
 
 void SboxM::sbox_cnf_red_2() {
+
+
+    auto start_time = std::chrono::high_resolution_clock::now();
+
     std::string outputFileName,inputFileName,optFileName;
     //使用arjun
     outputFileName = path_ + "sbox_cnf_red/" + std::to_string(int(log2(sbox_.size()))) + "bits/"+ name_ +"/";
@@ -964,6 +1015,13 @@ void SboxM::sbox_cnf_red_2() {
     inputFile.close();
     outputFile.close();
     this->sboxCnf = red_cnf;
+
+    auto end_time = std::chrono::high_resolution_clock::now();
+
+    auto duration =(double) std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count()/1000;
+
+    std::cout << "CNF redcution time : " << duration << " s" << std::endl;
+    std::cout <<  "\n***************** cnf reduction fininshed  ***************** "    <<std::endl;
 
 }
 

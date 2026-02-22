@@ -25,15 +25,15 @@ r_fn uint1[128] round_function(uint8 r, uint1[64] key, uint1[128] input) {
         s_out[i * 8 + 6] = sbox_out[6];
         s_out[i * 8 + 7] = sbox_out[7];
     }
-    uint6 c = rc[r];
-    uint8 c0 = touint(0,0,0,0,c[2], c[3], c[4], c[5]);
-    uint8 c1 = touint(0,0,0,0,0,0,c[0], c[1]);
-    uint8 c2 = 2;
-    for (i from 0 to 7) {
-        s_out[i] = s_out[i] ^ c0[7-i];
-        s_out[i + 32] = s_out[i + 32] ^ c1[7-i];
-        s_out[i + 64] = s_out[i + 64] ^ c2[i];
-    }
+    #uint6 c = rc[r];
+    #uint8 c0 = touint(0,0,0,0,c[2], c[3], c[4], c[5]);
+    #uint8 c1 = touint(0,0,0,0,0,0,c[0], c[1]);
+    #uint8 c2 = 2;
+    #for (i from 0 to 7) {
+    #    s_out[i] = s_out[i] ^ c0[7-i];
+    #    s_out[i + 32] = s_out[i + 32] ^ c1[7-i];
+    #    s_out[i + 64] = s_out[i + 64] ^ c2[i];
+    #}
 
     uint1[128] t_out = s_out;
     for (i from 0 to 63) {

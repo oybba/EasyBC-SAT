@@ -553,13 +553,22 @@ void DiffSBSAT::solver_incre() {
         if (!target) {
             std::cout << "Wrong file path ! " << std::endl;
         } else {
-            target << "p cnf " << xCounter - 1 << " " << clauseCounter + 1 << "\n";
-            for (int i = 0; i < this->blockSize; ++i) {
-                if (i != this->blockSize - 1) {
-                    target << i + 1 << " ";
+            target << "p cnf " << xCounter - 1 << " " << clauseCounter + this->differentialCharacteristic.size()-1 << "\n";
+            // for (int i = 0; i < this->blockSize; ++i) {
+            //     if (i != this->blockSize - 1) {
+            //         target << i + 1 << " ";
+            //     }
+            // }
+            // target << this->blockSize << " 0\n";
+            for (int j = 0; j < this->differentialCharacteristic.size() - 1; ++j) {
+                for (int k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                    if (k != this->differentialCharacteristic[j].size() - 1)
+                        target << std::to_string(this->differentialCharacteristic[j][k]) << " ";
+                    else
+                        target  << std::to_string(this->differentialCharacteristic[j][k]);
                 }
+                target << " 0\n";
             }
-            target << this->blockSize << " 0\n";
             target << model;
             target.close();
         }
@@ -819,13 +828,22 @@ void DiffSBSAT::solver_para(){
             if (!target) {
                 std::cout << "Wrong file path ! " << std::endl;
             } else {
-                target << "p cnf " << xCounter - 1 << " " << clauseCounter + 1 << "\n";
-                for (int i = 0; i < this->blockSize; ++i) {
-                    if (i != this->blockSize - 1) {
-                        target << i + 1 << " ";
+                target << "p cnf " << xCounter - 1 << " " << clauseCounter + this->differentialCharacteristic.size()-1 << "\n";
+                // for (int i = 0; i < this->blockSize; ++i) {
+                //     if (i != this->blockSize - 1) {
+                //         target << i + 1 << " ";
+                //     }
+                // }
+                // target << this->blockSize << " 0\n";
+                for (int j = 0; j < this->differentialCharacteristic.size() - 1; ++j) {
+                    for (int k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                        if (k != this->differentialCharacteristic[j].size() - 1)
+                            target << std::to_string(this->differentialCharacteristic[j][k]) << " ";
+                        else
+                            target  << std::to_string(this->differentialCharacteristic[j][k]);
                     }
+                    target << " 0\n";
                 }
-                target << this->blockSize << " 0\n";
                 target << model;
                 target.close();
             }
@@ -840,10 +858,10 @@ void DiffSBSAT::solver_para(){
         std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
 
         //mallob
-        system(("/usr/local/bin/mallob -mono=" + this->modelPath +" -t=16 -satsolver=kcl " + " > " + rasolution).c_str());
+        //system(("/usr/local/bin/mallob -mono=" + this->modelPath +" -t=16 -satsolver=kcl " + " > " + rasolution).c_str());
 
         //glucose-syrup
-        //system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
+        system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
         std::string solutionout = this->pathPrefix + "results/" + this->pathSuffix + "SatSolution.out";
         std::string unsolutionout = this->pathPrefix + "results/" + this->pathSuffix + "UnsatSolution.out";
         system(("> " + solutionout).c_str());
@@ -970,13 +988,22 @@ void DiffSBSAT::solver(){
             if (!target) {
                 std::cout << "Wrong file path ! " << std::endl;
             } else {
-                target << "p cnf " << xCounter - 1 << " " << clauseCounter + 1 << "\n";
-                for (int i = 0; i < this->blockSize; ++i) {
-                    if (i != this->blockSize - 1) {
-                        target << i + 1 << " ";
+                target << "p cnf " << xCounter - 1 << " " << clauseCounter + this->differentialCharacteristic.size()-1 << "\n";
+                // for (int i = 0; i < this->blockSize; ++i) {
+                //     if (i != this->blockSize - 1) {
+                //         target << i + 1 << " ";
+                //     }
+                // }
+                // target << this->blockSize << " 0\n";
+                for (int j = 0; j < this->differentialCharacteristic.size() - 1; ++j) {
+                    for (int k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                        if (k != this->differentialCharacteristic[j].size() - 1)
+                            target << std::to_string(this->differentialCharacteristic[j][k]) << " ";
+                        else
+                            target  << std::to_string(this->differentialCharacteristic[j][k]);
                     }
+                    target << " 0\n";
                 }
-                target << this->blockSize << " 0\n";
                 target << model;
                 target.close();
             }
@@ -1153,13 +1180,22 @@ void DiffSBSAT::solver_BS() {
             if (!target) {
                 std::cout << "Wrong file path ! " << std::endl;
             } else {
-                target << "p cnf " << xCounter - 1 << " " << clauseCounter + 1 << "\n";
-                for (int i = 0; i < this->blockSize; ++i) {
-                    if (i != this->blockSize - 1) {
-                        target << i + 1 << " ";
+                target << "p cnf " << xCounter - 1 << " " << clauseCounter + this->differentialCharacteristic.size()-1 << "\n";
+                // for (int i = 0; i < this->blockSize; ++i) {
+                //     if (i != this->blockSize - 1) {
+                //         target << i + 1 << " ";
+                //     }
+                // }
+                // target << this->blockSize << " 0\n";
+                for (int j = 0; j < this->differentialCharacteristic.size() - 1; ++j) {
+                    for (int k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                        if (k != this->differentialCharacteristic[j].size() - 1)
+                            target << std::to_string(this->differentialCharacteristic[j][k]) << " ";
+                        else
+                            target  << std::to_string(this->differentialCharacteristic[j][k]);
                     }
+                    target << " 0\n";
                 }
-                target << this->blockSize << " 0\n";
                 target << model;
                 target.close();
             }
@@ -1174,8 +1210,8 @@ void DiffSBSAT::solver_BS() {
         std::string command = "/usr/local/bin/cadical " + this->modelPath + " > " + rasolution;
 
 
-        system(("/usr/local/bin/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
-        //system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
+        //system(("/usr/local/bin/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
+        system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
         std::string solutionout = this->pathPrefix + "results/" + this->pathSuffix + "SatSolution.out";
         std::string unsolutionout = this->pathPrefix + "results/" + this->pathSuffix + "UnsatSolution.out";
         system(("> " + solutionout).c_str());
@@ -1368,13 +1404,22 @@ void DiffSBSAT::solver_unsat() {
             if (!target) {
                 std::cout << "Wrong file path ! " << std::endl;
             } else {
-                target << "p cnf " << xCounter - 1 << " " << clauseCounter + 1 << "\n";
-                for (int i = 0; i < this->blockSize; ++i) {
-                    if (i != this->blockSize - 1) {
-                        target << i + 1 << " ";
+                target << "p cnf " << xCounter - 1 << " " << clauseCounter + this->differentialCharacteristic.size()-1 << "\n";
+                // for (int i = 0; i < this->blockSize; ++i) {
+                //     if (i != this->blockSize - 1) {
+                //         target << i + 1 << " ";
+                //     }
+                // }
+                // target << this->blockSize << " 0\n";
+                for (int j = 0; j < this->differentialCharacteristic.size() - 1; ++j) {
+                    for (int k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                        if (k != this->differentialCharacteristic[j].size() - 1)
+                            target << std::to_string(this->differentialCharacteristic[j][k]) << " ";
+                        else
+                            target  << std::to_string(this->differentialCharacteristic[j][k]);
                     }
+                    target << " 0\n";
                 }
-                target << this->blockSize << " 0\n";
                 target << model;
                 target.close();
             }
@@ -1909,20 +1954,26 @@ void DiffSBSAT::sboxFunctionGenModel(const ProcedureHPtr &procedureH, std::vecto
         idx++;
     }
 
+
     std::ofstream scons(this->modelPath, std::ios::app);
     if (!scons){
         std::cout << "Wrong file path ! " << std::endl;
     } else {
-        for (int i = 0; i < inputIdx.size(); ++i) {
-            if (i != inputIdx.size() - 1)
-                scons << "x" << inputIdx[i] << " + ";
-            else
-                scons << "x" << inputIdx[i];
+        this->AtoSbox.push_back(this->xCounter);
+        this->xCounter++;
+        for (int i = 0;i < inputIdx.size();i++) {
+            scons << "-" << inputIdx[i] << " " << AtoSbox[ACounter-1] << " 0\n";
+            clauseCounter++;
         }
-        scons << " - A" << ACounter << " >= 0\n";
-        for (auto i: inputIdx)
-            scons << "A" << ACounter << " - x" << i << " >= 0\n";
+        scons << -AtoSbox[ACounter-1] ;
+        for (int i = 0;i < inputIdx.size();i++) {
+            scons << " " << inputIdx[i];
+        }
+        scons << " 0\n";
+        clauseCounter++;
         ACounter++;
+
+        scons.close();
     }
 
     bool functionCallFlag;
@@ -1999,7 +2050,7 @@ void DiffSBSAT::sboxFunctionGenModel(const ProcedureHPtr &procedureH, std::vecto
                         break;
                     }
                 }
-                ADDandMINUSGenModel(input1, input2, output, 2, false);
+                ADDandMINUSGenModel(input1, input2, output, 2, true);
             }
         } else
             assert(false);
@@ -2553,12 +2604,17 @@ void DiffSBSAT::MatrixVectorGenModel(const ThreeAddressNodePtr &pboxm, const Thr
         /*//转换成等价矩阵
         if (inputIdx[0].size() == 4)
             this->eq_pboxm = convertMatrix_4(Matrix);
-        else if (inputIdx[0].size() == 8)
+        else if (inputIdx[0].size() == 8)A
             this->eq_pboxm = convertMatrix_8(Matrix);*/
 
         //转换成等价矩阵
         this->eq_pboxm = PRMatrixGen(Matrix,Ffm,inputIdx[0].size());
         std::vector<vector<int>> eq_pboxm_test = eq_pboxm;
+        // for (size_t i = 0; i < eq_pboxm.size(); ++i) {
+        //     for (size_t j = 0; j < eq_pboxm[i].size(); ++j) {
+        //         std::cout << eq_pboxm[i][j]  <<(j + 1 == eq_pboxm[i].size() ? "// \n" : " & ");
+        //     }
+        // }
 
         auto itemMOidx = MoutIdxMap.begin();
 

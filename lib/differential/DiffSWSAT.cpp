@@ -354,16 +354,16 @@ void DiffSWSAT::solver() {
                                  "-solution.out";
 
         //cadical求解器
-        // std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
+         std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
         //
-        // //system(("/usr/local/bin/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
+        system(("/usr/local/bin/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
         // system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
         // //kissat求解器
         // /*system(("/usr/bin/kissat " + this->modelPath + " > " + rasolution).c_str());*/
 
         //std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
 
-        system(("/home/202100300281/cadical/build/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
+        //system(("/home/202100300281/cadical/build/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
         //system(("/usr/local/bin/glucose-syrup -nthreads=16 " + this->modelPath + " > " + rasolution).c_str());
         //kissat求解器
         /*system(("/usr/bin/kissat " + this->modelPath + " > " + rasolution).c_str());*/
@@ -1099,8 +1099,8 @@ void DiffSWSAT::linearPermuteGenModel(const ThreeAddressNodePtr &pbox, const Thr
     if (this->cipherName == "MIBS_word_wise")
         this->branchNumMin[pbox->getNodeName()] = 5;
 
-    DiffSATcons::wLinear(this->modelPath, inputIdx, outputIdx,branchNumMin[pbox->getNodeName()], branchNumMax[pbox->getNodeName()],ACounter ,clauseCounter);
-    //DiffSATcons::wLinear_2(this->modelPath, inputIdx, outputIdx,this->Matrix,ACounter ,clauseCounter);
+    //DiffSATcons::wLinear(this->modelPath, inputIdx, outputIdx,branchNumMin[pbox->getNodeName()], branchNumMax[pbox->getNodeName()],ACounter ,clauseCounter);
+    DiffSATcons::wLinear_2(this->modelPath, inputIdx, outputIdx,branchNumMin[pbox->getNodeName()], branchNumMax[pbox->getNodeName()],ACounter ,clauseCounter);
 
 
 

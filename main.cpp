@@ -371,6 +371,7 @@ void MILPMGR(std::vector<std::string> params) {
             sb.setGurobiThreads(threadsNum);
             sb.setStartRound(startRound);
             sb.setEndRound(endRound);
+            sb.setMethod("milp");
             if (params[3] == "cryptanalysis") {
                 sb.setSpeedUp1();
                 sb.setSpeedUp2();
@@ -467,6 +468,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("sat");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -484,6 +486,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("maxsat");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -501,6 +504,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("incre");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -518,6 +522,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("unsat");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -535,6 +540,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("bs");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -552,6 +558,7 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("incre_bs");
+        sb.setMethod("sat");
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();

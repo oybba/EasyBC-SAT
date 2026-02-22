@@ -87,6 +87,12 @@ namespace Red {
     int branch_num_of_matrix(std::vector<std::vector<int>> m, std::vector<std::vector<int>> ffm);
 
     void sboxModelBench(std::string name, std::vector<int> sbox, std::string target, std::string mode);
+
+    std::string find_matching_file(const std::string& directory) ;
+
+    std::string find_matching_file_cnf(const std::string& directory);
+
+    std::vector<std::vector<int>> read_and_generate_red_cnf(const std::string& filename, int size);
 }
 
 #endif //EASYBC_REDUCTION_H

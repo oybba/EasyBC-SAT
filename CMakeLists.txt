@@ -6,7 +6,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_PREFIX_PATH "/usr/bin/flex")
 
 # 设置 Gurobi 的路径
-set(GUROBI_PATH "/home/202100300281/gurobi11.0.3_linux64/gurobi1103/linux64")
+#set(GUROBI_PATH "/home/oybb/Desktop/gurobi/gurobi1103/linux64")
+# 上海科技大学
+set(GUROBI_PATH "/home/ouyang/gurobi1103/linux64")
 
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR})
@@ -24,7 +26,8 @@ INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/truncatedDifferential)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/truncatedDifferentialBPT)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/branchingPropertyTable)
 
-INCLUDE_DIRECTORIES(/home/202100300281/cadical/src/)
+INCLUDE_DIRECTORIES(/home/ouyang/cadical/src/)
+INCLUDE_DIRECTORIES(/home/ouyang/pblib/pblib/)
 
 INCLUDE_DIRECTORIES(/usr/include/)
 LINK_DIRECTORIES(/usr/lib)
@@ -42,7 +45,7 @@ link_directories(${GUROBI_PATH}/lib)
 set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -fopenmp")
 set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g2 -gdwarf-2")
 
-set(GUROBI_DIR "/home/202100300281/gurobi11.0.3_linux64/gurobi1103/linux64")
+set(GUROBI_DIR "/home/ouyang/gurobi1103/linux64")
 set(GUROBI_LIB "${GUROBI_DIR}/lib")  # 假设库文件在 'lib' 子目录下
 set(GUROBI_INCLUDE "${GUROBI_DIR}/include")
 
@@ -142,4 +145,5 @@ message(${gurobi_dynamic})
 
 TARGET_LINK_LIBRARIES(EasyBC ${FLEX_LIBRARIES} jsoncpp)
 TARGET_LINK_LIBRARIES(EasyBC ${gurobi_static} ${gurobi_dynamic} ${PROJECT_SOURCE_DIR}/z3/bin/libz3.so)
-TARGET_LINK_LIBRARIES(EasyBC /home/202100300281/cadical/build/libcadical.a )
+TARGET_LINK_LIBRARIES(EasyBC /home/ouyang/cadical/build/libcadical.a )
+TARGET_LINK_LIBRARIES(EasyBC /home/ouyang/pblib/build/libpb.a )

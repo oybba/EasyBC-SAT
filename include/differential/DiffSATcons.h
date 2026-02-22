@@ -10,6 +10,7 @@
 #include "iostream"
 #include "vector"
 #include "string"
+#include "pb2cnf.h"
 
 namespace DiffSATcons {
     void wXor(std::string path, int inputIdx1, int inputIdx2, int outputIdx, int &clauseCounter);
@@ -20,7 +21,7 @@ namespace DiffSATcons {
 
     void n_wxor(std::string path, std::vector<int> inputIdx,int outputIdx, int &xCounter ,int &clauseCounter);
 
-    void wLinear_2(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, std::vector<int>& Matrix,int &ACounter, int &clauseCounter);
+    void wLinear_2(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, int branchMin, int branchMax,int &ACounter, int &clauseCounter);
 
     // 函数用于生成所有满足条件的二进制组合
     std::vector<std::vector<int>> generateCombinations(int n, int minOnes, int maxOnes);

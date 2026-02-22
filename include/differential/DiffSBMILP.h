@@ -66,6 +66,9 @@ private:
     std::map<std::string, int> branchNumMin;
     std::map<std::string, int> branchNumMax;
 
+    //表示是否为milp
+    std::string method;
+
     int keySize = 160;
     int totalRoundNum = 80;
     float sboxMDP;// ？
@@ -121,6 +124,7 @@ public:
     void setTotalRoundNum(int num) {this->totalRoundNum = num;}
     void setEvaluationSize(int evaluationSize) {this->evaluationSize = evaluationSize;}
 
+    void setMethod(std::string method) {this->method = method;}
 
     void MGR();
 
@@ -163,7 +167,7 @@ public:
                 std::string sboxName = iterator->first;
                 if (this->cipherName != "SKINNY_128_bitwise") {
                 // S盒建模初始化
-                    SboxM sboxM(sboxName, iterator->second, this->mode);
+                    SboxM sboxM(sboxName, iterator->second, this->mode,this->method);
                     this->sboxExtWeighted = sboxM.get_extWeighted();
                     this->sboxMDP = sboxM.getSboxMDP();
                     // 根据给定的缩减模式，对 S 盒进行约简
