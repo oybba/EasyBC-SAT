@@ -1,7 +1,0 @@
-input difference
-00000000 00100000 
-out difference
-00001000 00000100 
-
- PCounter
-00 00 00 00 

@@ -1,6 +1,0 @@
-0-th input difference
-00000000 01001111 
-0-th output difference
-00000100 00000000 
-1-th input difference
-01000000 00000000 

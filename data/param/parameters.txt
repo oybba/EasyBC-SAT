@@ -1,2 +1,0 @@
-BlockCipher
-SKINNY_64tn
