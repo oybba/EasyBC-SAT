@@ -8,7 +8,7 @@ set(CMAKE_PREFIX_PATH "/usr/bin/flex")
 # 设置 Gurobi 的路径
 #set(GUROBI_PATH "/home/oybb/Desktop/gurobi/gurobi1103/linux64")
 # 上海科技大学
-set(GUROBI_PATH "/home/ouyang/gurobi1103/linux64")
+#set(GUROBI_PATH "/home/ouyang/gurobi1103/linux64")
 
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR})
@@ -37,17 +37,15 @@ LINK_DIRECTORIES(/usr/local/lib)
 #INCLUDE_DIRECTORIES(YourGurobiPath)
 #LINK_DIRECTORIES(YourGurobiPath)
 
-# 包含 Gurobi 的头文件
-include_directories(${GUROBI_PATH}/include)
-# 链接 Gurobi 的库文件
-link_directories(${GUROBI_PATH}/lib)
+INCLUDE_DIRECTORIES(/home/ouyang/gurobi1103/linux64/include/)
+LINK_DIRECTORIES(/home/ouyang/gurobi1103/linux64/lib)
 
 set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -fopenmp")
 set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g2 -gdwarf-2")
 
-set(GUROBI_DIR "/home/ouyang/gurobi1103/linux64")
-set(GUROBI_LIB "${GUROBI_DIR}/lib")  # 假设库文件在 'lib' 子目录下
-set(GUROBI_INCLUDE "${GUROBI_DIR}/include")
+#set(GUROBI_DIR "/home/ouyang/gurobi1103/linux64")
+#set(GUROBI_LIB "${GUROBI_DIR}/lib")  # 假设库文件在 'lib' 子目录下
+#set(GUROBI_INCLUDE "${GUROBI_DIR}/include")
 
 FIND_PACKAGE(FLEX REQUIRED)
 FIND_PACKAGE(BISON REQUIRED)
@@ -121,21 +119,14 @@ ADD_EXECUTABLE(EasyBC
         include/differential/DiffSWSAT.h
         include/differential/DiffSBSAT.h
         lib/differential/DiffSBSAT.cpp
+
 )
 
-#find_library(gurobi_static NAMES libgurobi_g++5.2.a
-#        PATHS YourGurobiLib)
-#
-#find_library(gurobi_dynamic NAMES libgurobi100.so
-#        PATHS YourGurobiLib)
+find_library(gurobi_static NAMES libgurobi_g++8.5.a
+        PATHS /home/ouyang/gurobi1103/linux64/lib)
 
-# 查找静态库
-find_library(gurobi_static NAMES gurobi_c++  # 注意这里不需要前缀 'lib' 和后缀 '.a'
-        PATHS ${GUROBI_LIB})
-
-# 查找动态库
-find_library(gurobi_dynamic NAMES gurobi110  # 注意这里不需要前缀 'lib' 和后缀 '.so'
-        PATHS ${GUROBI_LIB})
+find_library(gurobi_dynamic NAMES libgurobi110.so
+        PATHS /home/ouyang/gurobi1103/linux64/lib)
 
 if(NOT gurobi_static)
     message(FATAL_ERROR "Failed to find Gurobi lib")

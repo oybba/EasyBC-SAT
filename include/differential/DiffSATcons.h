@@ -23,6 +23,10 @@ namespace DiffSATcons {
 
     void wLinear_2(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, int branchMin, int branchMax,int &ACounter, int &clauseCounter);
 
+    void wLinear_3(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, int branchMin, int branchMax,int &ACounter, int &clauseCounter);
+
+    void wLinear_4(std::string path, std::vector<int> inputIdx, std::vector<int> outputIdx, int branchMin, int branchMax,int &ACounter, int &clauseCounter);
+
     // 函数用于生成所有满足条件的二进制组合
     std::vector<std::vector<int>> generateCombinations(int n, int minOnes, int maxOnes);
     // 生成满足条件的二进制组合 后n位
@@ -35,11 +39,66 @@ namespace DiffSATcons {
     void SequentialEncoding(std::string path,std::vector<int> &sbox_vector,std::vector<std::vector<int>> &auxiliary_var_u,
         int var_num,int cardinalitycons,int &clauseCounter);
 
+    //SWC
+    void SequentialWeightEncoding(
+    std::string path,
+    std::vector<int> &sbox_vector,
+    std::vector<int> &weight_vector,
+    int var_num,
+    int bound_k,
+    int &xCounter,
+    int &clauseCounter);
+
+
+    //SWC  >=
+    void SequentialWeightEncodingGEQ(
+    std::string path,
+    std::vector<int> &sbox_vector,
+    std::vector<int> &weight_vector,
+    int var_num,
+    int bound_k,
+    int &xCounter,
+    int &clauseCounter);
+
     void SequentialEncoding_incre(std::string path,std::vector<int> &sbox_vector,std::vector<std::vector<int>> &auxiliary_var_u,
         int var_num,int cardinalitycons,int &clauseCounter);
 
-    void SequentialEncoding_least(std::string path,std::vector<int> &sbox_vector,std::vector<std::vector<int>> &auxiliary_var_u,
-        int var_num,int cardinalitycons,int &clauseCounter);
+    void SequentialEncoding_least(std::string path,
+                                     std::vector<int> &sbox_vector,
+                                     int var_num,
+                                     int cardinalitycons,
+                                     int &xCounter,
+                                     int &clauseCounter);
+
+    void BoundingConditionCase1(
+    std::string path,
+    const std::vector<int> &sbox_vector,
+    const std::vector<std::vector<int>> &auxiliary_var_u,
+    int e2,
+    int m,
+    int &clauseCounter
+    );
+
+    void BoundingConditionCase3(
+    std::string path,
+    const std::vector<int> &sbox_vector,
+    const std::vector<std::vector<int>> &auxiliary_var_u,
+    int e1,
+    int m,
+    int k,
+    int &clauseCounter
+    );
+
+    void BoundingConditionCase2(
+    std::string path,
+    const std::vector<int> &sbox_vector,
+    const std::vector<std::vector<int>> &auxiliary_var_u,
+    int e1,
+    int e2,
+    int m,
+    int k,
+    int &clauseCounter
+    );
 
     void bXor(std::string path, int inputIdx1, int inputIdx2, int outputIdx, int &clauseCounter);
 
@@ -66,7 +125,7 @@ namespace DiffSATcons {
 
     void bAdd(std::string path, std::vector<int> inputIdx1, std::vector<int> inputIdx2, std::vector<int> outputIdx, int &xCounter, int &clauseCounter);
 
-    void bAdd_dp(std::string path, std::vector<int> inputIdx1, std::vector<int> inputIdx2, std::vector<int> outputIdx, std::vector<int>& dp_weight,int &xCounter, int &clauseCounter);
+    void bAdd_dp(std::string path, std::vector<int> inputIdx1, std::vector<int> inputIdx2, std::vector<int> outputIdx, std::vector<int>& dp_weight,int &xCounter, int &clauseCounter,int &PCounter);
 
     void bAdd_dp_2(std::string path, std::vector<int> inputIdx1, std::vector<int> inputIdx2, std::vector<int> outputIdx, std::vector<int>& dp_weight,int &xCounter, int &clauseCounter);
 

@@ -283,5 +283,95 @@ public:
         }
         return clauses;
     }
+
+    //新版本的unsat
+    int countTrueVarsInSolution2(const std::string& filePath, const std::vector<int>& vars) {
+        std::ifstream fin(filePath);
+        if (!fin.is_open()) {
+            throw std::runtime_error("Failed to open file: " + filePath);
+        }
+
+        // 方便快速判断某个变量是否在目标数组中
+        std::unordered_set<int> targetVars(vars.begin(), vars.end());
+
+        std::string line;
+        while (std::getline(fin, line)) {
+            if (line.empty()) {
+                continue;
+            }
+
+            std::istringstream iss(line);
+            std::string firstToken;
+            iss >> firstToken;
+
+            // 只处理以 v 开头的解行
+            if (firstToken != "v") {
+                continue;
+            }
+
+            int count = 0;
+            int val;
+
+            while (iss >> val) {
+                if (val == 0) {
+                    break;
+                }
+
+                // val > 0 表示该变量取值为 1
+                if (val > 0 && targetVars.count(val)) {
+                    ++count;
+                }
+            }
+
+            return count;  // 找到第一行 v ... 后直接返回
+        }
+
+        throw std::runtime_error("No solution line starting with 'v' found in file.");
+    }
+
+    //mallob
+    int countTrueVarsInSolution(const std::string& filePath, const std::vector<int>& vars) {
+        std::ifstream fin(filePath);
+        if (!fin.is_open()) {
+            throw std::runtime_error("Failed to open file: " + filePath);
+        }
+
+        std::unordered_set<int> targetVars(vars.begin(), vars.end());
+
+        std::string line;
+
+        // 第一行：必须是 s SATISFIABLE
+        if (!std::getline(fin, line)) {
+            throw std::runtime_error("File is empty.");
+        }
+        if (line.find("s SATISFIABLE") == std::string::npos) {
+            throw std::runtime_error("First line is not 's SATISFIABLE'.");
+        }
+
+        // 第二行：解数组
+        if (!std::getline(fin, line)) {
+            throw std::runtime_error("Missing solution array line.");
+        }
+
+        // 去掉 [ 和 ]
+        for (char& ch : line) {
+            if (ch == '[' || ch == ']' || ch == ',') {
+                ch = ' ';
+            }
+        }
+
+        std::istringstream iss(line);
+        int val;
+        int count = 0;
+
+        while (iss >> val) {
+            if (val > 0 && targetVars.count(val)) {
+                ++count;
+            }
+        }
+
+        return count;
+    }
+
 };
 #endif //DIFFSWSAT_H

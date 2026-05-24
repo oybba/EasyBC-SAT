@@ -1,4 +1,5 @@
 # # the permutation of Romulus : ARX-based S-box Alzette
+# # the permutation of Romulus : ARX-based S-box Alzette
 @cipher Alzette
 
 pbox uint[32] p1 = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,0};
@@ -15,32 +16,32 @@ r_fn uint1[64] round_function1(uint8 r, uint1[32] key, uint1[64] input) {
     uint1[32] p2_out = l_input >>> 24; # x >>> 24
     r_input = r_input ^ p2_out;
     l_input = l_input ^ key;
-
+#0
     uint1[32] p3_out = r_input >>> 17;
     l_input = l_input + p3_out;
     uint1[32] p4_out = l_input >>> 17;
     r_input = r_input ^ p4_out;
     l_input = l_input ^ key;
+#1
+    #uint1[32] p5_out = r_input;
+    #l_input = l_input + p5_out;
+    #uint1[32] p6_out = l_input >>> 31;
+    #r_input = r_input ^ p6_out;
+    #l_input = l_input ^ key;
+#2
 
-    uint1[32] p5_out = r_input;
-    l_input = l_input + p5_out;
-    uint1[32] p6_out = l_input >>> 31;
-    r_input = r_input ^ p6_out;
-    l_input = l_input ^ key;
-
-# 10
-    uint1[32] p11_out1 = r_input >>> 24;
-    l_input = l_input + p11_out1;
-    uint1[32] p22_out1 = l_input >>> 16; # x >>> 24
-    r_input = r_input ^ p22_out1;
-    l_input = l_input ^ key;
-
+    #uint1[32] p11_out1 = r_input >>> 24;
+    #l_input = l_input + p11_out1;
+    #uint1[32] p22_out1 = l_input >>> 16; # x >>> 24
+    #r_input = r_input ^ p22_out1;
+    #l_input = l_input ^ key;
+#6
     #uint1[32] p31_out = r_input >>> 31;
     #l_input = l_input + p31_out;
     #uint1[32] p32_out = l_input >>> 24; # x >>> 24
     #r_input = r_input ^ p32_out;
     #l_input = l_input ^ key;
-
+#10
     #uint1[32] p43_out = r_input >>> 17;
     #l_input = l_input + p43_out;
     #uint1[32] p44_out = l_input >>> 17;
@@ -49,11 +50,51 @@ r_fn uint1[64] round_function1(uint8 r, uint1[32] key, uint1[64] input) {
 
 
 #18
-    #uint1[32] p3_out1 = r_input >>> 17;
-    #l_input = l_input + p3_out1;
-    #uint1[32] p4_out1 = l_input >>> 17;
-    #r_input = r_input ^ p4_out1;
+    #uint1[32] p53_out = r_input >>> 17;
+    #l_input = l_input + p53_out;
+    #uint1[32] p54_out = l_input >>> 17;
+    #r_input = r_input ^ p54_out;
     #l_input = l_input ^ key;
+
+    #uint1[32] p53_out1 = r_input;
+    #l_input = l_input + p53_out1;
+    #uint1[32] p54_out1 = l_input >>> 31;
+    #r_input = r_input ^ p54_out1;
+    #l_input = l_input ^ key;
+#24
+    #uint1[32] p63_out1 = r_input >>> 31;
+    #l_input = l_input + p63_out1;
+    #uint1[32] p64_out1 = l_input >>> 24;
+    #r_input = r_input ^ p64_out1;
+    #l_input = l_input ^ key;
+#32
+    #uint1[32] p71_out = r_input >>> 31;
+    #l_input = l_input + p71_out;
+    #uint1[32] p72_out = l_input >>> 24; # x >>> 24
+    #r_input = r_input ^ p72_out;
+    #l_input = l_input ^ key;
+#36
+    #uint1[32] p83_out = r_input >>> 17;
+    #l_input = l_input + p83_out;
+    #uint1[32] p84_out = l_input >>> 17;
+    #r_input = r_input ^ p84_out;
+    #l_input = l_input ^ key;
+
+#42
+    #uint1[32] p93_out1 = r_input;
+    #l_input = l_input + p93_out1;
+    #uint1[32] p94_out1 = l_input >>> 31;
+    #r_input = r_input ^ p94_out1;
+    #l_input = l_input ^ key;
+
+#46
+    #uint1[32] p66_out1 = r_input >>> 24;
+    #l_input = l_input + p66_out1;
+    #uint1[32] p67_out1 = l_input >>> 16;
+    #r_input = r_input ^ p67_out1;
+    #l_input = l_input ^ key;
+
+#52
 
     uint1[64] rtn;
     for (i from 0 to 31) {

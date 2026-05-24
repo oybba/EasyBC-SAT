@@ -1,9 +1,9 @@
 9
-../benchmarks/WordWise/PHOTON-Beetle.cl
-wsat
+../benchmarks/BlockCipher/SIMON32.cl
+dpsat_bs
 cryptanalysis
 1
 startRound
 1
 endRound
-10
+15
