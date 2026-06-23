@@ -22,7 +22,7 @@ SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode) :
 
     get_ext();
     pattern_ext();
-    sage_ext();
+    //sage_ext();
     trueTableGen();
     possBintoHex();
     sbox_cnf_red();

@@ -1,6 +1,6 @@
 9
-../benchmarks/BlockCipher/SIMON32.cl
-dpsat_bs
+../benchmarks/NIST/GIFT-COFB.cl
+bsat_bs
 cryptanalysis
 1
 startRound

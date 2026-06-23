@@ -3,6 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/EasyBC.iml" filepath="$PROJECT_DIR$/.idea/EasyBC.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/EasyBC-Merge.iml" filepath="$PROJECT_DIR$/.idea/EasyBC-Merge.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/EasyBC2.iml" filepath="$PROJECT_DIR$/.idea/EasyBC2.iml" />
     </modules>
   </component>
 </project>

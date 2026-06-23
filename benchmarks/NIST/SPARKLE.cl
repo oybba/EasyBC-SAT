@@ -23,30 +23,30 @@ r_fn uint1[64] round_function1(uint8 r, uint1[32] key, uint1[64] input) {
     r_input = r_input ^ p4_out;
     l_input = l_input ^ key;
 #1
-    #uint1[32] p5_out = r_input;
-    #l_input = l_input + p5_out;
-    #uint1[32] p6_out = l_input >>> 31;
-    #r_input = r_input ^ p6_out;
-    #l_input = l_input ^ key;
+    uint1[32] p5_out = r_input;
+    l_input = l_input + p5_out;
+    uint1[32] p6_out = l_input >>> 31;
+    r_input = r_input ^ p6_out;
+    l_input = l_input ^ key;
 #2
 
-    #uint1[32] p11_out1 = r_input >>> 24;
-    #l_input = l_input + p11_out1;
-    #uint1[32] p22_out1 = l_input >>> 16; # x >>> 24
-    #r_input = r_input ^ p22_out1;
-    #l_input = l_input ^ key;
+    uint1[32] p11_out1 = r_input >>> 24;
+    l_input = l_input + p11_out1;
+    uint1[32] p22_out1 = l_input >>> 16; # x >>> 24
+    r_input = r_input ^ p22_out1;
+    l_input = l_input ^ key;
 #6
-    #uint1[32] p31_out = r_input >>> 31;
-    #l_input = l_input + p31_out;
-    #uint1[32] p32_out = l_input >>> 24; # x >>> 24
-    #r_input = r_input ^ p32_out;
-    #l_input = l_input ^ key;
+    uint1[32] p31_out = r_input >>> 31;
+    l_input = l_input + p31_out;
+    uint1[32] p32_out = l_input >>> 24; # x >>> 24
+    r_input = r_input ^ p32_out;
+    l_input = l_input ^ key;
 #10
-    #uint1[32] p43_out = r_input >>> 17;
-    #l_input = l_input + p43_out;
-    #uint1[32] p44_out = l_input >>> 17;
-    #r_input = r_input ^ p44_out;
-    #l_input = l_input ^ key;
+    uint1[32] p43_out = r_input >>> 17;
+    l_input = l_input + p43_out;
+    uint1[32] p44_out = l_input >>> 17;
+    r_input = r_input ^ p44_out;
+    l_input = l_input ^ key;
 
 
 #18

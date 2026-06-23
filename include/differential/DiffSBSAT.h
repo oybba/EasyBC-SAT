@@ -40,7 +40,7 @@ private:
 
 
     bool speedup1 = false;
-    bool speedup2 = true;
+    bool speedup2 = false;
 
     bool ILPFlag = false; // ILP or MILP ?
 

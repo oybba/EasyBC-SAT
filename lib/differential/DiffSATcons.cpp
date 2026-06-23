@@ -820,6 +820,42 @@ void DiffSATcons::BoundingConditionCase1(
         return;
     }
 
+    int n = sbox_vector.size();
+
+    if (e2 <= 0) {
+        scons.close();
+        return;
+    }
+
+    if (e2 > n) {
+        e2 = n;
+    }
+
+    if (m < 0) {
+        scons << "0\n";
+        clauseCounter++;
+        scons.close();
+        return;
+    }
+
+    if (m == 0) {
+        for (int i = 0; i < e2; ++i) {
+            scons << "-" << sbox_vector[i] << " 0\n";
+            clauseCounter++;
+        }
+        scons.close();
+        return;
+    }
+
+    int k = auxiliary_var_u[0].size();
+
+    if (m >= k) {
+        scons.close();
+        return;
+    }
+
+
+
 
     // Case 1 要求 e1 = 0 且 e2 < n - 1
 
@@ -851,6 +887,33 @@ void DiffSATcons::BoundingConditionCase3(
     }
 
     int n = sbox_vector.size();
+
+    // Case3 要求 0 < e1 < n
+    // 编码的是 sum_{e1}^{n-1} x_i <= m
+    if (e1 <= 0 || e1 >= n) {
+        scons.close();
+        return;
+    }
+
+    // m < 0：后缀最多 -1 个 active，不可能满足
+    if (m < 0) {
+        scons << "0\n";
+        clauseCounter++;
+        scons.close();
+        return;
+    }
+
+    // m == 0：后缀所有变量必须为 0
+    // 避免 j + m - 1 = -1
+    if (m == 0) {
+        for (int i = e1; i < n; ++i) {
+            scons << "-" << sbox_vector[i] << " 0\n";
+            clauseCounter++;
+        }
+        scons.close();
+        return;
+    }
+
 
 
     // 第一组子句：

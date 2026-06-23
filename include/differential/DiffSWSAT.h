@@ -30,7 +30,7 @@ private:
     int xorConSel = 1; // 1-2
     int linearConSel = 1; // 1-2
 
-    bool speedup1 = false;
+    bool speedup1 = true;
     bool speedup2 = false;
 
     bool ILPFlag = false; // ILP or MILP ?
@@ -104,7 +104,7 @@ public:
     void setXorConSel(int select) {this->xorConSel = select;}
     void setLinearConSel(int select) {this->linearConSel = select;}
     void setSpeedUp1() {this->speedup1 = true;}
-    void setSpeedUp2() {this->speedup2 = true;}
+    void setSpeedUp2() {this->speedup2 = false;}
     void setILP() {this->ILPFlag = true;}
     void setTotalRoundNum(int num) {this->totalRoundNum = num;}
     void setEvaluationSize(int evaluationSize) {this->evaluationSize = evaluationSize;}
