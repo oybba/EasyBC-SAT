@@ -254,7 +254,7 @@ void MILPMGR(std::vector<std::string> params) {
     std::string sboxModelingMode;//逐位和逐字是AS  d是扩展是DC
     if (params[2] == "w" or params[2] == "b" or params[2] == "wsat" or params[2] == "bsat" or params[2] == "bsat_ms" or params[2] == "bsat_incre" or params[2] == "bsat_incre_bs"
         or params[2] == "wsat_ms" or params[2] == "bsat_unsat" or params[2] == "wsat_unsat" or params[2] == "bsat_bs" or params[2] == "wsat_bs" or params[2] == "wsat_incre") sboxModelingMode = "AS";
-    else if (params[2] == "d" or params[2] == "dpsat" or params[2] == "dpsat_ms" or params[2] == "dpsat_unsat" or params[2] == "dpsat_bs" or params[2] == "dpsat_incre" or params[2] == "dpsat_split") sboxModelingMode = "DC";
+    else if (params[2] == "d" or params[2] == "dpsat" or params[2] == "dpsat_ms" or params[2] == "dpsat_unsat" or params[2] == "dpsat_bs" or params[2] == "dpsat_incre") sboxModelingMode = "DC";
     else
         assert(false);
 
@@ -387,6 +387,7 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("sat");
         sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -405,6 +406,7 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("maxsat");
         sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -423,6 +425,7 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("incre");
         sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -441,6 +444,7 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("unsat");
         sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -459,6 +463,7 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("bs");
         sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
@@ -476,26 +481,6 @@ else if (params[2] == "wsat") {
         sb.setStartRound(startRound);
         sb.setEndRound(endRound);
         sb.setSolverch("incre_bs");
-        sb.setMethod("sat");
-        if (params[3] == "cryptanalysis") {
-            sb.setSpeedUp1();
-            sb.setSpeedUp2();
-            sb.setILP();
-        }
-        if (evaluationSize != 0)
-            sb.setEvaluationSize(evaluationSize);
-        sb.setTotalRoundNum(totalRoundNum);
-        sb.MGR();
-    }
-    else if ( params[2] == "dpsat_split") {
-        // split-count SAT DC (ported from NewEasyBClin): unary integer weight bits plus one
-        // flag per fractional weight class, searched by count profiles; supports non-integer S-box weights.
-        DiffSBSAT sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
-        sb.setGurobiTimer(timer);
-        sb.setGurobiThreads(threadsNum);
-        sb.setStartRound(startRound);
-        sb.setEndRound(endRound);
-        sb.setSolverch("split");
         sb.setMethod("sat");
         sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {

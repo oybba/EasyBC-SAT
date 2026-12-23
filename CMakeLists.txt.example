@@ -2,56 +2,64 @@ cmake_minimum_required(VERSION 3.16)
 project(EasyBC)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(CMAKE_PREFIX_PATH "/usr/bin/flex")
+# =============================================================================
+# 依赖路径配置示例：请复制本文件为 CMakeLists.txt 并按本机环境修改以下路径
+# =============================================================================
+set(GUROBI_ROOT "/path/to/gurobi/linux64")
+set(GUROBI_CXX_LIB_NAME "libgurobi_g++8.5.a")
+set(GUROBI_C_LIB_NAME "libgurobi120.so")
+# add_definitions(-DGRB_LICENSE_FILE="/path/to/gurobi.lic")
 
-# 设置 Gurobi 的路径
-#set(GUROBI_PATH "/home/oybb/Desktop/gurobi/gurobi1103/linux64")
-# 上海科技大学
-#set(GUROBI_PATH "/home/ouyang/gurobi1103/linux64")
+set(CADICAL_INCLUDE_DIR "/path/to/cadical/src")
+set(CADICAL_LIB "/path/to/cadical/build/libcadical.a")
+
+set(PBLIB_INCLUDE_DIR "/usr/local/include/pblib")
+set(PBLIB_LIB "/usr/local/lib/libpb.a")
+
+# Z3：优先使用手动安装目录，未找到时回退到项目内置 z3/
+set(Z3_ROOT "$ENV{HOME}/z3-install")
+if(EXISTS "${Z3_ROOT}")
+    find_package(Z3 REQUIRED PATHS ${Z3_ROOT} NO_DEFAULT_PATH)
+    include_directories(${Z3_INCLUDE_DIRS})
+    link_directories(${Z3_LIBRARY_DIRS})
+    set(EASYBC_Z3_LIBS ${Z3_LIBRARIES})
+else()
+    include_directories(${PROJECT_SOURCE_DIR}/z3/include)
+    set(EASYBC_Z3_LIBS ${PROJECT_SOURCE_DIR}/z3/bin/libz3.so)
+endif()
 
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR})
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/preprocessing)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/branchNum)
-INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/differentialCrypt)
-INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/diffSingleKey)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/sbox)
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/util)
 INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}/data)
-INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}/z3/include)
 
-
-INCLUDE_DIRECTORIES(/home/ouyang/cadical/src/)
-INCLUDE_DIRECTORIES(/home/ouyang/pblib/pblib/)
+INCLUDE_DIRECTORIES(${CADICAL_INCLUDE_DIR})
+INCLUDE_DIRECTORIES(${PBLIB_INCLUDE_DIR})
 
 INCLUDE_DIRECTORIES(/usr/include/)
 LINK_DIRECTORIES(/usr/lib)
 INCLUDE_DIRECTORIES(/usr/local/include/)
 LINK_DIRECTORIES(/usr/local/lib)
 
-#INCLUDE_DIRECTORIES(YourGurobiPath)
-#LINK_DIRECTORIES(YourGurobiPath)
+INCLUDE_DIRECTORIES(${GUROBI_ROOT}/include)
+LINK_DIRECTORIES(${GUROBI_ROOT}/lib)
 
-INCLUDE_DIRECTORIES(/home/ouyang/gurobi1103/linux64/include/)
-LINK_DIRECTORIES(/home/ouyang/gurobi1103/linux64/lib)
-
-set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -fopenmp")
-set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g2 -gdwarf-2")
-
-#set(GUROBI_DIR "/home/ouyang/gurobi1103/linux64")
-#set(GUROBI_LIB "${GUROBI_DIR}/lib")  # 假设库文件在 'lib' 子目录下
-#set(GUROBI_INCLUDE "${GUROBI_DIR}/include")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -fopenmp -include cstdint")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g2 -gdwarf-2")
 
 FIND_PACKAGE(FLEX REQUIRED)
 FIND_PACKAGE(BISON REQUIRED)
-message( ${CMAKE_CURRENT_SOURCE_DIR} )
-BISON_TARGET(parser lib/language/parser.y ${CMAKE_CURRENT_BINARY_DIR}/parser.cpp
-        DEFINES_FILE ${CMAKE_CURRENT_BINARY_DIR}/parser.h
-        )
-FLEX_TARGET(lexer lib/language/lexer.l ${CMAKE_CURRENT_BINARY_DIR}/lexer.cpp)
+FIND_PACKAGE(Threads REQUIRED)
 
+BISON_TARGET(parser lib/language/parser.y ${CMAKE_CURRENT_BINARY_DIR}/parser.cpp
+        DEFINES_FILE ${CMAKE_CURRENT_BINARY_DIR}/parser.h)
+FLEX_TARGET(lexer lib/language/lexer.l ${CMAKE_CURRENT_BINARY_DIR}/lexer.cpp)
 ADD_FLEX_BISON_DEPENDENCY(lexer parser)
 
 ADD_EXECUTABLE(EasyBC
@@ -98,23 +106,24 @@ ADD_EXECUTABLE(EasyBC
         include/differential/DiffSWSAT.h
         include/differential/DiffSBSAT.h
         lib/differential/DiffSBSAT.cpp
-        lib/differential/DiffSBSATSplit.cpp
-
 )
 
-find_library(gurobi_static NAMES libgurobi_g++8.5.a
-        PATHS /home/ouyang/gurobi1103/linux64/lib)
+find_library(gurobi_static NAMES ${GUROBI_CXX_LIB_NAME}
+        PATHS ${GUROBI_ROOT}/lib NO_DEFAULT_PATH)
+find_library(gurobi_dynamic NAMES ${GUROBI_C_LIB_NAME}
+        PATHS ${GUROBI_ROOT}/lib NO_DEFAULT_PATH)
 
-find_library(gurobi_dynamic NAMES libgurobi110.so
-        PATHS /home/ouyang/gurobi1103/linux64/lib)
-
-if(NOT gurobi_static)
-    message(FATAL_ERROR "Failed to find Gurobi lib")
+if(NOT gurobi_static OR NOT gurobi_dynamic)
+    message(FATAL_ERROR "Failed to find Gurobi libraries in ${GUROBI_ROOT}/lib")
 endif()
-message(${gurobi_static})
-message(${gurobi_dynamic})
 
-TARGET_LINK_LIBRARIES(EasyBC ${FLEX_LIBRARIES} jsoncpp)
-TARGET_LINK_LIBRARIES(EasyBC ${gurobi_static} ${gurobi_dynamic} ${PROJECT_SOURCE_DIR}/z3/bin/libz3.so)
-TARGET_LINK_LIBRARIES(EasyBC /home/ouyang/cadical/build/libcadical.a )
-TARGET_LINK_LIBRARIES(EasyBC /home/ouyang/pblib/build/libpb.a )
+TARGET_LINK_LIBRARIES(EasyBC
+        ${FLEX_LIBRARIES}
+        jsoncpp
+        ${gurobi_static}
+        ${gurobi_dynamic}
+        ${EASYBC_Z3_LIBS}
+        ${CADICAL_LIB}
+        ${PBLIB_LIB}
+        Threads::Threads
+)

@@ -34,11 +34,8 @@ SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode) :
 }
 
 
-SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method) :
-    SboxM(std::move(name), std::move(sbox), std::move(mode), std::move(method), -1) {}
-
 SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method, int splitPrecision) :
-    name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)) ,method_(std::move(method)),
+    name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)), method_(std::move(method)),
     splitPrecision_(splitPrecision) {
 
     this->ddtInputSize_ = this->sbox_.size();
@@ -243,8 +240,8 @@ void SboxM::pattern_ext() {
     }
     if (st == ddtProbNum_)
         usePreSet = true;
-    else if (splitPrecision_ >= 0) {
-        // split-count only needs the CNF encoding below; skip the MILP extended-weight search.
+    else if (method_ == "sat" && mode_ == "DC") {
+        // SAT DC uses split-count encoding directly; skip MILP extended-weight search.
         extWeighted_.clear();
     }
     else {
@@ -258,7 +255,7 @@ void SboxM::pattern_ext() {
         }
     }
 
-    if (splitPrecision_ >= 0 && mode_ == "DC")
+    if (method_ == "sat" && mode_ == "DC")
         split_count_encoding();
 
     std::ifstream file_extract;
@@ -341,8 +338,7 @@ void SboxM::pattern_ext() {
                     } else {
                         poss += ddtProbEncode_[line[i]];
                     }
-                    if (splitPrecision_ >= 0) {
-                        // split-count: input/output difference + unary integer bits + fractional flags
+                    if (method_ == "sat") {
                         poss_cnf = poss.substr(0, this->sboxInputSize_ + this->sboxOutputSize_) +
                                    splitCode_.at(std::stoi(line[i]));
                     }

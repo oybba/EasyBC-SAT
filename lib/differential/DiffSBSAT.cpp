@@ -5,6 +5,8 @@
 
 #include "differential/DiffSATcons.h"
 #include "differential/DiffSBSAT.h"
+#include <iomanip>
+#include <queue>
 
 
 extern std::map<std::string, std::vector<int>> allBox;
@@ -70,7 +72,9 @@ void DiffSBSAT::MGR() {
             //star_time = time(NULL);
 
 
-            if (this->solverch == "maxsat") {
+            if (hasFractionalWeights()) {
+                solver_split(false);
+            } else if (this->solverch == "maxsat") {
                 solver_maxsat();
             } else if (this->solverch == "unsat") {
                 solver_unsat();
@@ -80,8 +84,6 @@ void DiffSBSAT::MGR() {
                 solver_incre();
             } else if (this->solverch == "incre_bs") {
                 solver_incre_bs();
-            } else if (this->solverch == "split") {
-                solver_split(false);
             } else {
                 //solver();
                 solver_para();
@@ -107,7 +109,7 @@ void DiffSBSAT::MGR() {
             }
 
             if (this->mode == "DC") {
-                if (this->solverch == "unsat") {
+                if (!hasFractionalWeights() && this->solverch == "unsat") {
                     this->finalResults.push_back(countProbability < 0 ? 0 :countProbability + 1);
                 } else {
                     this->finalResults.push_back(countProbability);
@@ -120,10 +122,12 @@ void DiffSBSAT::MGR() {
 
         }
 
-        else if (this->target == "evaluation" and this->solverch == "split")
-            solver_split(true);
-        else if (this->target == "evaluation")
-            evaluation();
+        else if (this->target == "evaluation") {
+            if (hasFractionalWeights())
+                solver_split(true);
+            else
+                evaluation();
+        }
         else
             assert(false);
 
@@ -135,7 +139,7 @@ void DiffSBSAT::MGR() {
                 fResults << " ***************** FINAL RESULTS ***************** \n\n";
                 for (int j = 0; j < this->finalResults.size(); ++j) {
                     fResults << "Results Of " << j + 1 << " Rounds : \n";
-                    fResults << "\tObj : " << (isSplitCount() ? splitWeightText(this->finalResults[j]) : std::to_string(this->finalResults[j])) << "\n";
+                    fResults << "\tObj : " << (hasFractionalWeights() ? formatWeight(this->finalResults[j]) : std::to_string(this->finalResults[j])) << "\n";
                     fResults << "\tclockTime : " << this->finalClockTime[j] << "\n";
                     fResults << "\ttimeTime : " << this->finalTimeTime[j] << "\n\n";
 
@@ -169,6 +173,7 @@ void DiffSBSAT::MGR() {
         //this->activesbox++;
 
         this->dp_weight.clear();
+        this->dp_weight_value.clear();
         //this->countProbability++;
 
         //递减
@@ -183,7 +188,7 @@ void DiffSBSAT::MGR() {
         }
 
         if (this->mode == "DC") {
-            if (this->solverch == "unsat") {
+            if (!hasFractionalWeights() && this->solverch == "unsat") {
                 countProbability = countProbability < 0 ? 0 :countProbability + 1;
                 countProbability += sboxRoundNum;
             }
@@ -207,7 +212,7 @@ void DiffSBSAT::MGR() {
         std::cout << "\n ***************** FINAL RESULTS ***************** " << std::endl;
         for (int i = 0; i < this->finalResults.size(); ++i) {
             std::cout << "Results Of " << i + 1 << " Rounds : " << std::endl;
-            std::cout << "\tObj : " << (isSplitCount() ? splitWeightText(this->finalResults[i]) : std::to_string(this->finalResults[i])) << std::endl;
+            std::cout << "\tObj : " << (hasFractionalWeights() ? formatWeight(this->finalResults[i]) : std::to_string(this->finalResults[i])) << std::endl;
             std::cout << "\tclockTime : " << this->finalClockTime[i] << std::endl;
             std::cout << "\ttimeTime : " << this->finalTimeTime[i] << std::endl << std::endl;
             if (this->solverch == "unsat" || this->solverch == "bs") {
@@ -622,6 +627,7 @@ void DiffSBSAT::solver_incre() {
 
 }
 
+
 void DiffSBSAT::solver_incre_bs() {
 
     auto start_time = std::chrono::high_resolution_clock::now();
@@ -777,6 +783,7 @@ void DiffSBSAT::solver_incre_bs() {
     this->timeTime = (double) duration / 1000;
 
 }
+
 
 void DiffSBSAT::solver_para(){
     bool flagsat = false;
@@ -2375,6 +2382,462 @@ void DiffSBSAT::solver_maxsat() {
 
 }
 
+std::string DiffSBSAT::formatWeight(long long value) const {
+    if (value < 0) return "-1";
+    if (value % this->weightScale == 0) return std::to_string(value / this->weightScale);
+    std::ostringstream oss;
+    oss << std::setprecision(12) << static_cast<double>(value) / this->weightScale;
+    return oss.str();
+}
+
+void DiffSBSAT::solver_split(bool evaluationMode) {
+    auto start_time = std::chrono::high_resolution_clock::now();
+
+    struct CountGroup {
+        int weight = 0;
+        std::vector<int> literals;
+        std::vector<size_t> positions;
+    };
+
+    auto clearState = [&]() {
+        this->tanNameMxIndex.clear();
+        this->rtnMxIndex.clear();
+        this->rtnIdxSave.clear();
+        this->AtoSbox.clear();
+        this->clauseCounter = 0;
+        this->auxiliary_var_u.clear();
+        this->dp_weight.clear();
+        this->dp_weight_value.clear();
+        this->xCounter = 1;
+        this->dCounter = 1;
+        this->ACounter = 1;
+        this->PCounter = 1;
+        this->fCounter = 1;
+        this->yCounter = 1;
+        this->lastRoundACounter = 1;
+        this->lastRoundPCounter = 1;
+        this->allRoundACounters.clear();
+        this->allRoundPCounters.clear();
+        this->differentialCharacteristic.clear();
+    };
+
+    std::vector<CountGroup> groups;
+    std::vector<size_t> roundEnds;
+    bool roundsAligned = false;
+
+    auto buildBaseModel = [&](const std::string &path) {
+        clearState();
+        this->modelPath = path;
+        system(("rm -f " + this->modelPath).c_str());
+        cryptanalysis();
+
+        std::map<int, CountGroup, std::greater<int>> grouped;
+        grouped[this->weightScale].weight = this->weightScale;
+        for (size_t i = 0; i < this->dp_weight.size(); ++i) {
+            int w = this->dp_weight_value[i];
+            auto &g = grouped[w];
+            g.weight = w;
+            g.literals.push_back(this->dp_weight[i]);
+            g.positions.push_back(i);
+        }
+        groups.clear();
+        for (auto &entry : grouped) groups.push_back(std::move(entry.second));
+
+        roundEnds.clear();
+        size_t acc = 0;
+        for (const auto &r : this->allRoundPCounters) {
+            acc += r.size();
+            roundEnds.push_back(acc);
+        }
+        roundsAligned = static_cast<int>(roundEnds.size()) == this->currentRound &&
+                        acc == this->dp_weight.size();
+    };
+
+    // 从求解器输出中解析赋值，同时兼容 mallob ([...]) 与标准 DIMACS (v ...)
+    auto parseSolution = [&](const std::string &solPath, int numVars, std::vector<char> &assign) {
+        assign.assign(static_cast<size_t>(numVars) + 1, 0);
+        std::ifstream fin(solPath);
+        std::string line;
+        bool afterSat = false;
+        while (std::getline(fin, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            if (line.rfind("s ", 0) == 0) {
+                if (line.find("SATISFIABLE") != std::string::npos && line.find("UNSATISFIABLE") == std::string::npos)
+                    afterSat = true;
+                continue;
+            }
+            bool vLine = line.rfind("v ", 0) == 0;
+            bool arrLine = afterSat && line.find('[') != std::string::npos;
+            if (!vLine && !arrLine) continue;
+            std::string body = vLine ? line.substr(1) : line;
+            for (char &ch : body)
+                if (ch == '[' || ch == ']' || ch == ',') ch = ' ';
+            std::istringstream iss(body);
+            long long lit;
+            while (iss >> lit) {
+                if (lit == 0) { if (vLine) break; continue; }
+                long long v = std::llabs(lit);
+                if (lit > 0 && v <= numVars) assign[static_cast<size_t>(v)] = 1;
+            }
+        }
+    };
+
+    std::vector<long long> proven;
+    if (!evaluationMode && this->speedup2 && this->startRound == 1 &&
+        static_cast<int>(this->finalResults.size()) == this->currentRound - 1)
+        proven.assign(this->finalResults.begin(), this->finalResults.end());
+    long long knownLower = (!evaluationMode && !this->finalResults.empty())
+                           ? std::max<long long>(0, this->finalResults.back()) : 0;
+
+    // 预构建一次以获取分组与分组长度
+    std::string baseTmp = this->pathPrefix + "models/" + this->pathSuffix +
+                          std::to_string(this->currentRound) + "_round_split_base.cnf";
+    buildBaseModel(baseTmp);
+    system(("rm -f " + baseTmp).c_str());
+    if (!proven.empty() && !roundsAligned) proven.clear();
+
+    long long evaluationBound = -1;
+    if (evaluationMode) {
+        if (this->evaluationSize == 0) this->evaluationSize = this->blockSize;
+        long long num = static_cast<long long>(this->weightScale) * this->currentRound * this->evaluationSize;
+        evaluationBound = (num + this->totalRoundNum - 1) / this->totalRoundNum - 1;
+    }
+
+    int querySeq = 0;
+    auto runQuery = [&](const std::vector<int> &caps, std::vector<char> &assign,
+                        std::string &outModel, std::string &outSol) -> int {
+        // 返回: 1 = SAT, 0 = UNSAT, -1 = UNKNOWN
+        auto s_time = std::chrono::high_resolution_clock::now();
+        std::string tag = "split_" + std::to_string(++querySeq);
+        outModel = this->pathPrefix + "models/" + this->pathSuffix +
+                   std::to_string(this->currentRound) + "_round_model_" + tag + ".cnf";
+        outSol = this->pathPrefix + "results/" + this->pathSuffix + "Round" +
+                 std::to_string(this->currentRound) + "_" + tag + "-solution.out";
+        buildBaseModel(outModel);
+
+        std::vector<int> effCaps(groups.size());
+        for (size_t g = 0; g < groups.size(); ++g)
+            effCaps[g] = g < caps.size() ? caps[g] : static_cast<int>(groups[g].literals.size());
+
+        std::vector<std::vector<std::vector<int>>> groupAux(groups.size());
+        for (size_t g = 0; g < caps.size() && g < groups.size(); ++g) {
+            std::vector<int> lits = groups[g].literals;
+            int n = static_cast<int>(lits.size());
+            int k = effCaps[g];
+            if (k >= n) continue;
+            if (k < 0) {
+                std::ofstream scons(this->modelPath, std::ios::app);
+                scons << "0\n";
+                this->clauseCounter++;
+                continue;
+            }
+            if (k == 0) {
+                std::ofstream scons(this->modelPath, std::ios::app);
+                for (int lit : lits) {
+                    scons << "-" << lit << " 0\n";
+                    this->clauseCounter++;
+                }
+                continue;
+            }
+            groupAux[g].assign(n - 1, std::vector<int>(k));
+            for (int i = 0; i < n - 1; ++i)
+                for (int j = 0; j < k; ++j)
+                    groupAux[g][i][j] = this->xCounter++;
+            DiffSATcons::SequentialEncoding(this->modelPath, lits, groupAux[g], n, k, this->clauseCounter);
+        }
+
+        // Matsui 边界条件投影到各组计数器
+        if (!proven.empty()) {
+            for (int r = 1; r < this->currentRound; ++r) {
+                size_t cut = roundEnds[r - 1];
+                long long prefixLower = proven[r - 1];
+                long long suffixLower = proven[this->currentRound - r - 1];
+                std::vector<int> split(groups.size());
+                long long maxPrefix = 0, maxSuffix = 0;
+                for (size_t h = 0; h < groups.size(); ++h) {
+                    const auto &pos = groups[h].positions;
+                    split[h] = static_cast<int>(std::lower_bound(pos.begin(), pos.end(), cut) - pos.begin());
+                    int sz = static_cast<int>(pos.size());
+                    maxPrefix += static_cast<long long>(groups[h].weight) * std::min(effCaps[h], split[h]);
+                    maxSuffix += static_cast<long long>(groups[h].weight) * std::min(effCaps[h], sz - split[h]);
+                }
+                for (size_t g = 0; g < groups.size(); ++g) {
+                    if (groupAux[g].empty()) continue;
+                    std::vector<int> lits = groups[g].literals;
+                    int n = static_cast<int>(lits.size());
+                    int k = effCaps[g];
+                    long long w = groups[g].weight;
+                    long long ownPrefix = w * std::min(k, split[g]);
+                    long long ownSuffix = w * std::min(k, n - split[g]);
+
+                    long long missing = prefixLower - (maxPrefix - ownPrefix);
+                    if (missing > 0) {
+                        long long m = k - (missing + w - 1) / w;
+                        if (m < k) {
+                            DiffSATcons::BoundingConditionCase3(
+                                this->modelPath, lits, groupAux[g], split[g],
+                                static_cast<int>(std::max<long long>(m, -1)), k, this->clauseCounter);
+                        }
+                    }
+                    missing = suffixLower - (maxSuffix - ownSuffix);
+                    if (missing > 0) {
+                        long long m = k - (missing + w - 1) / w;
+                        if (m < k) {
+                            DiffSATcons::BoundingConditionCase1(
+                                this->modelPath, lits, groupAux[g], split[g],
+                                static_cast<int>(std::max<long long>(m, -1)), this->clauseCounter);
+                        }
+                    }
+                }
+            }
+        }
+
+        // 写入 DIMACS 头及非零差分约束（与 solver_para / solver_BS 一致）
+        std::ifstream file(this->modelPath);
+        std::string model, line;
+        while (getline(file, line)) { model += line + "\n"; }
+        file.close();
+        if (!model.empty()) {
+            std::ofstream target(this->modelPath, std::ios::trunc);
+            size_t extra = this->differentialCharacteristic.empty() ? 0 : this->differentialCharacteristic.size() - 1;
+            target << "p cnf " << xCounter - 1 << " " << clauseCounter + extra << "\n";
+            for (size_t j = 0; j < extra; ++j) {
+                for (size_t k = 0; k < this->differentialCharacteristic[j].size(); ++k) {
+                    target << this->differentialCharacteristic[j][k];
+                    if (k + 1 != this->differentialCharacteristic[j].size()) target << " ";
+                }
+                target << " 0\n";
+            }
+            target << model;
+            target.close();
+        }
+
+        system(("/usr/local/bin/mallob -mono=" + this->modelPath + " -t=" +
+                std::to_string(this->gurobiThreads) + " > " + outSol).c_str());
+
+        std::string solutionout = this->pathPrefix + "results/" + this->pathSuffix + "SatSolution.out";
+        std::string unsolutionout = this->pathPrefix + "results/" + this->pathSuffix + "UnsatSolution.out";
+        system(("> " + solutionout).c_str());
+        system(("> " + unsolutionout).c_str());
+        system(("sed -n '/s SATISFIABLE/p' " + outSol + " > " + solutionout).c_str());
+        system(("sed -n '/s UNSATISFIABLE/p' " + outSol + " > " + unsolutionout).c_str());
+
+        std::string satresult, unsatresult, ls;
+        std::ifstream satsol(solutionout), unsatsol(unsolutionout);
+        while (getline(satsol, ls)) satresult += ls + "\n";
+        while (getline(unsatsol, ls)) unsatresult += ls + "\n";
+        satsol.close();
+        unsatsol.close();
+
+        auto e_time = std::chrono::high_resolution_clock::now();
+        double tTime = (double) std::chrono::duration_cast<std::chrono::milliseconds>(e_time - s_time).count() / 1000.0;
+
+        if (!satresult.empty() && unsatresult.empty()) {
+            this->roundSatTime.push_back(tTime);
+            parseSolution(outSol, this->xCounter - 1, assign);
+            return 1;
+        }
+        if (satresult.empty() && !unsatresult.empty()) {
+            this->roundUnsatTime.push_back(tTime);
+            return 0;
+        }
+        return -1;
+    };
+
+    auto calcWeight = [&](const std::vector<char> &assign) {
+        long long total = 0;
+        for (size_t i = 0; i < this->dp_weight.size(); ++i)
+            if (assign.at(static_cast<size_t>(this->dp_weight[i])))
+                total += this->dp_weight_value[i];
+        return total;
+    };
+    auto calcIntCount = [&](const std::vector<char> &assign) {
+        int cnt = 0;
+        for (int lit : groups.front().literals)
+            cnt += assign.at(static_cast<size_t>(lit));
+        return cnt;
+    };
+
+    long long best = -1;
+    std::vector<char> bestAssign;
+    bool evalSat = false, evalUnsat = false, aborted = false;
+
+    auto updateBest = [&](const std::vector<char> &assign) -> bool {
+        long long w = calcWeight(assign);
+        if (evaluationMode) {
+            if (w <= evaluationBound) {
+                best = w;
+                bestAssign = assign;
+                evalSat = true;
+                return true;
+            }
+            return false;
+        }
+        if (best < 0 || w < best) {
+            best = w;
+            bestAssign = assign;
+        }
+        return false;
+    };
+
+    long long fracMax = 0;
+    for (size_t g = 1; g < groups.size(); ++g)
+        fracMax += static_cast<long long>(groups[g].weight) * groups[g].literals.size();
+
+    int low = 0;
+    int high = static_cast<int>(groups.front().literals.size());
+    if (knownLower > fracMax)
+        low = static_cast<int>(std::min<long long>(high, (knownLower - fracMax + this->weightScale - 1) / this->weightScale));
+    if (evaluationMode)
+        high = static_cast<int>(std::min<long long>(high, evaluationBound < 0 ? -1 : evaluationBound / this->weightScale));
+
+    // 第一阶段：求整数位总数的最小值（与 solverch 风格一致：sat 递增，其余二分）
+    bool phase1Done = false;
+    std::vector<char> assign;
+    std::string mPath, sPath;
+
+    if (evaluationMode && high < low) {
+        evalUnsat = true;
+        phase1Done = true;
+    } else if (this->solverch == "sat") {
+        // 递增搜索最小整数位数
+        while (low <= high) {
+            int st = runQuery({low}, assign, mPath, sPath);
+            if (st == 1) {
+                if (updateBest(assign)) { phase1Done = true; break; }
+                low = std::min(low, calcIntCount(assign));
+                break;
+            } else if (st == 0) {
+                low++;
+            } else {
+                aborted = true;
+                phase1Done = true;
+                break;
+            }
+        }
+        if (!phase1Done && low > high) {
+            evalUnsat = true;
+            phase1Done = true;
+        }
+    } else {
+        // 二分搜索最小整数位数
+        int st = runQuery({high}, assign, mPath, sPath);
+        if (st == 1) {
+            if (updateBest(assign)) {
+                phase1Done = true;
+            } else {
+                high = std::min(high, calcIntCount(assign));
+                while (low < high) {
+                    int mid = low + (high - low) / 2;
+                    int mst = runQuery({mid}, assign, mPath, sPath);
+                    if (mst == 1) {
+                        if (updateBest(assign)) { phase1Done = true; break; }
+                        high = calcIntCount(assign);
+                    } else if (mst == 0) {
+                        low = mid + 1;
+                    } else {
+                        aborted = true;
+                        phase1Done = true;
+                        break;
+                    }
+                }
+            }
+        } else if (st == 0) {
+            evalUnsat = true;
+            phase1Done = true;
+        } else {
+            aborted = true;
+            phase1Done = true;
+        }
+    }
+
+    // 第二阶段：按总权重从小到大枚举 (整数位计数, 各小数类计数) 组合
+    if (!phase1Done && !aborted) {
+        struct Profile {
+            long long cost;
+            std::vector<int> counts;
+            size_t last;
+        };
+        auto cmp = [](const Profile &a, const Profile &b) {
+            if (a.cost != b.cost) return a.cost > b.cost;
+            return a.counts > b.counts;
+        };
+        std::priority_queue<Profile, std::vector<Profile>, decltype(cmp)> pq(cmp);
+        long long limit = evaluationMode ? evaluationBound : best - 1;
+        long long baseCost = static_cast<long long>(low) * this->weightScale;
+        if (baseCost <= limit) {
+            std::vector<int> initCounts(groups.size(), 0);
+            initCounts.front() = low;
+            pq.push({baseCost, std::move(initCounts), 0});
+        }
+        bool found = false;
+        while (!pq.empty()) {
+            Profile cur = pq.top();
+            pq.pop();
+            if (cur.cost >= knownLower) {
+                int st = runQuery(cur.counts, assign, mPath, sPath);
+                if (st == -1) { aborted = true; found = true; break; }
+                if (st == 1) {
+                    long long w = calcWeight(assign);
+                    if (evaluationMode || best < 0 || w < best) {
+                        best = w;
+                        bestAssign = assign;
+                    }
+                    if (evaluationMode) evalSat = true;
+                    found = true;
+                    break;
+                }
+            }
+            for (size_t i = cur.last; i < groups.size(); ++i) {
+                if (groups[i].weight > limit - cur.cost ||
+                    static_cast<size_t>(cur.counts[i]) >= groups[i].literals.size())
+                    continue;
+                Profile nxt = cur;
+                nxt.counts[i]++;
+                nxt.cost += groups[i].weight;
+                nxt.last = i;
+                pq.push(std::move(nxt));
+            }
+        }
+        if (!found && evaluationMode) evalUnsat = true;
+    }
+
+    // 输出差分特征
+    if (!bestAssign.empty()) {
+        std::ofstream dc(this->diffCharacteristicPath, std::ios::trunc);
+        for (size_t j = 0; j < this->differentialCharacteristic.size(); ++j) {
+            dc << "state " << j << " : ";
+            for (int v : this->differentialCharacteristic[j])
+                dc << (bestAssign.at(static_cast<size_t>(v)) ? '1' : '0');
+            dc << "\n";
+        }
+        dc << "total weight : " << formatWeight(best)
+           << " (scaled " << best << " / " << this->weightScale << ")\n";
+        dc.close();
+    }
+
+    this->satTime.push_back(this->roundSatTime);
+    this->roundSatTime.clear();
+    this->unsatTime.push_back(this->roundUnsatTime);
+    this->roundUnsatTime.clear();
+
+    auto end_time = std::chrono::high_resolution_clock::now();
+    this->timeTime = (double) std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count() / 1000.0;
+
+    if (evaluationMode) {
+        if (evalUnsat) {
+            this->securityFlag = true;
+            this->securityRoundNumBound = this->currentRound;
+            std::cout << "\n****************************************************************" << std::endl;
+            std::cout << "the block cipher is security enough when the round number is : "
+                      << this->currentRound << std::endl;
+            std::cout << "****************************************************************\n" << std::endl;
+        }
+    } else {
+        this->countProbability = aborted ? -1 : static_cast<int>(best);
+    }
+}
+
 void DiffSBSAT::programGenModel() {
     int roundCounter = this->currentRound;
     for (const auto& proc : this->procedureHs) {
@@ -2441,6 +2904,7 @@ void DiffSBSAT::programGenModel() {
                         this->AtoSbox.clear();
                         this->clauseCounter = 0;
                         this->dp_weight.clear();
+                        this->dp_weight_value.clear();
 
                         this->xCounter = 1;
                         this->dCounter = 1;
@@ -3117,7 +3581,7 @@ void DiffSBSAT::ANDandORGenModel(const ThreeAddressNodePtr &left, const ThreeAdd
         DiffSATcons::bAndOr(this->modelPath, inputIdx1, inputIdx2, outputIdx,clauseCounter);
     else if (mode == "DC") {
         dp_weight.push_back(xCounter);
-        if (isSplitCount()) dp_weight_value.push_back(this->weightScale);
+        dp_weight_value.push_back(this->weightScale);
         DiffSATcons::bAndOr_dp(this->modelPath, inputIdx1, inputIdx2, outputIdx, xCounter,clauseCounter);
         xCounter++;
         PCounter++;
@@ -3169,17 +3633,17 @@ void DiffSBSAT::SboxGenModel(const ThreeAddressNodePtr &sbox, const ThreeAddress
         }*/
     } else if (this->mode == "DC") {
         std::vector<int> weight_idx;
-        const int weightNum = isSplitCount() ? this->sboxWeightNum[sbox->getNodeName()] : this->sbox_weight_num;
-        for (int i = 0;i < weightNum;i++) {
+        const std::string sboxName = sbox->getNodeName();
+        const int weightNum = this->sboxWeightNum.count(sboxName) ? this->sboxWeightNum[sboxName] : this->sbox_weight_num;
+        for (int i = 0; i < weightNum; i++) {
             this->dp_weight.push_back(xCounter);
-            if (isSplitCount()) this->dp_weight_value.push_back(this->sboxBitWeights[sbox->getNodeName()][i]);
+            this->dp_weight_value.push_back(this->sboxBitWeights[sboxName][i]);
             weight_idx.push_back(xCounter);
             xCounter++;
-
         }
         this->PCounter += weightNum;
-        DiffSATcons::bSbox_dp(this->modelPath, inputIdx, outputIdx, this->sboxCnf[sbox->getNodeName()],weight_idx,
-            weightNum,sboxIfInjective[sbox->getNodeName()],clauseCounter);
+        DiffSATcons::bSbox_dp(this->modelPath, inputIdx, outputIdx, this->sboxCnf[sboxName], weight_idx,
+            weightNum, sboxIfInjective[sboxName], clauseCounter);
 
         weight_idx.clear();
 
@@ -3628,10 +4092,8 @@ void DiffSBSAT::ADDandMINUSGenModel(vector<ThreeAddressNodePtr> &input1, vector<
     } else if (this->mode == "DC") {
         if (AddOrMinus == 1) {
             DiffSATcons::bAdd_dp(this->modelPath, inputIdx1, inputIdx2, outputIdx, this->dp_weight, xCounter, clauseCounter,PCounter);
-            // every modular-addition probability bit costs one integer unit
-            if (isSplitCount())
-                while (this->dp_weight_value.size() < this->dp_weight.size())
-                    this->dp_weight_value.push_back(this->weightScale);
+            while (this->dp_weight_value.size() < this->dp_weight.size())
+                this->dp_weight_value.push_back(this->weightScale);
         }
         /*else if (AddOrMinus == 2)
             DiffMILPcons::dAddC(this->modelPath, outputIdx, inputIdx2, inputIdx1, this->ARXineqs, dCounter, PCounter);

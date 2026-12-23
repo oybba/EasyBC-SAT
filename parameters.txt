@@ -1,6 +1,6 @@
 9
-../benchmarks/BlockCipher/PRESENT.cl
-bsat
+../benchmarks/BlockCipher/GIFT_64.cl
+dpsat
 cryptanalysis
 1
 startRound

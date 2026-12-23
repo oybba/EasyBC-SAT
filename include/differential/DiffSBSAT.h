@@ -73,17 +73,14 @@ private:
     std::vector<int> AtoSbox;
     //权重数组
     std::vector<int> dp_weight;
-
-    // ---------------- split-count (ported from NewEasyBClin) ----------------
-    // dp_weight_value[i] is the integer weight of dp_weight[i] in units of 1/weightScale.
-    // Integer probability bits have weight == weightScale, fractional flags < weightScale.
+    // split-count: 每个概率位对应的整数权重（单位 1/weightScale），整数位=weightScale，小数位<weightScale
     std::vector<int> dp_weight_value;
     int splitPrecision = 3;
     int weightScale = 1;
     bool splitApproximate = false;
-    std::map<std::string, std::vector<int>> sboxBitWeights; // already multiplied to weightScale
+    std::map<std::string, std::vector<int>> sboxBitWeights;
     std::map<std::string, int> sboxWeightNum;
-    bool isSplitCount() const { return this->solverch == "split" && this->mode == "DC"; }
+    bool hasFractionalWeights() const { return this->mode == "DC" && this->weightScale > 1; }
 
     std::string method;
 
@@ -187,13 +184,9 @@ public:
 
     void solver_BS();
 
-    // split-count search: minimise the integer-bit count, then enumerate
-    // (integer, fraction-class) count profiles in increasing total weight.
-    void solver_split(bool evaluationMode);
+    void solver_split(bool evaluationMode = false);
 
-    void resetModelState();
-
-    std::string splitWeightText(long long value) const;
+    std::string formatWeight(long long value) const;
 
     void programGenModel();
 
@@ -225,15 +218,14 @@ public:
 
                 std::string sboxName = iterator->first;
                 //if (this->cipherName != "SKINNY_128_bitwise") {
-                    SboxM sboxM(sboxName, iterator->second, this->mode, this->method,
-                                isSplitCount() ? this->splitPrecision : -1);
+                    SboxM sboxM(sboxName, iterator->second, this->mode, this->method, this->splitPrecision);
                     this->sboxExtWeighted = sboxM.get_extWeighted();
                     this->sboxMDP = sboxM.getSboxMDP();
                     //std::vector<std::vector<int>> ineq_set = Red::reduction(this->redMode, sboxM);
                     //this->sboxIneqs[sboxName] = ineq_set;
 
                     this->sbox_weight_num = sboxM.get_weightnum_cnf();
-                    if (isSplitCount()) {
+                    if (this->mode == "DC") {
                         this->sboxWeightNum[sboxName] = sboxM.get_weightnum_cnf();
                         this->sboxBitWeights[sboxName] = sboxM.get_cnf_weights();
                         sboxScales[sboxName] = sboxM.get_cnf_weight_scale();
@@ -249,15 +241,13 @@ public:
             iterator++;
         }
 
-        if (isSplitCount()) {
-            // Common scale of all S-boxes; AND/OR and modular-addition bits cost one unit (= weightScale).
+        if (this->mode == "DC") {
             this->weightScale = 1;
             for (const auto &entry : sboxScales)
                 this->weightScale = std::lcm(this->weightScale, entry.second);
             for (auto &entry : this->sboxBitWeights)
                 for (int &w : entry.second)
                     w *= this->weightScale / sboxScales[entry.first];
-            std::cout << "[split-count] common weight_scale " << this->weightScale << std::endl;
         }
 
         SboxM sboxM(this->cipherName, this->mode);
@@ -314,8 +304,6 @@ public:
             this->pathSuffix += "_incre";
         }else if (this->solverch == "incre_bs") {
             this->pathSuffix += "_incre_bs";
-        }else if (this->solverch == "split") {
-            this->pathSuffix += "_split_p" + std::to_string(this->splitPrecision);
         }
         this->pathSuffix += "/";
     }

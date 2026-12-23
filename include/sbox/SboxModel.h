@@ -54,14 +54,13 @@ private:
     //权重数量
     int weightnum_cnf = 0;
 
-    // split-count (SAT DC, ported from NewEasyBClin):
-    // integer part of -log2(p) in unary bits + one flag bit per distinct non-zero fractional part.
+    // split-count (SAT DC): integer part in unary + one flag bit per distinct fractional weight.
     // Physical weight = sum(cnfWeights_[i] * bit[i]) / cnfWeightScale_.
-    int splitPrecision_ = -1;           // < 0: split-count disabled
+    int splitPrecision_ = 3;
     int cnfWeightScale_ = 1;
-    bool cnfApproximate_ = false;       // some DDT count is not a power of two
+    bool cnfApproximate_ = false;
     std::vector<int> cnfWeights_;
-    std::map<int, std::string> splitCode_; // non-zero DDT count -> probability bits
+    std::map<int, std::string> splitCode_;
 
     std::string sageInPath_;
     std::string sageOutPath_;
@@ -71,9 +70,7 @@ private:
 
 public:
     SboxM(std::string name, std::vector<int> sbox, std::string mode);
-    SboxM(std::string name, std::vector<int> sbox, std::string mode,std::string method);
-    // splitPrecision >= 0 enables the split-count encoding for SAT DC models.
-    SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method, int splitPrecision);
+    SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method, int splitPrecision = 3);
     SboxM(std::string name, std::string mode);
 
     void ddt_gen();
@@ -114,8 +111,6 @@ public:
 
     std::vector<std::vector<int>> get_sboxCnf(){return sboxCnf;}
     int get_weightnum_cnf() {return weightnum_cnf;}
-
-    bool is_split_count() const {return splitPrecision_ >= 0;}
     std::vector<int> get_cnf_weights() {return cnfWeights_;}
     int get_cnf_weight_scale() const {return cnfWeightScale_;}
     bool get_cnf_approximate() const {return cnfApproximate_;}
