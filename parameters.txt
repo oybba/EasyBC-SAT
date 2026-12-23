@@ -1,9 +1,9 @@
 9
-../benchmarks/NIST/GIFT-COFB.cl
-bsat_bs
+../benchmarks/BlockCipher/PRESENT.cl
+bsat
 cryptanalysis
 1
 startRound
 1
 endRound
-15
+5

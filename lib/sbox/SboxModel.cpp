@@ -2,6 +2,10 @@
 // Created by Septi on 8/29/2022.
 //
 #include "SboxModel.h"
+#include <set>
+#include <numeric>
+#include <limits>
+#include <stdexcept>
 
 SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode) :
     name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)) {
@@ -31,7 +35,11 @@ SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode) :
 
 
 SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method) :
-    name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)) ,method_(std::move(method)){
+    SboxM(std::move(name), std::move(sbox), std::move(mode), std::move(method), -1) {}
+
+SboxM::SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method, int splitPrecision) :
+    name_(std::move(name)), sbox_(std::move(sbox)), mode_(std::move(mode)) ,method_(std::move(method)),
+    splitPrecision_(splitPrecision) {
 
     this->ddtInputSize_ = this->sbox_.size();
     auto tmp = std::max_element(this->sbox_.begin(), this->sbox_.end());
@@ -235,6 +243,10 @@ void SboxM::pattern_ext() {
     }
     if (st == ddtProbNum_)
         usePreSet = true;
+    else if (splitPrecision_ >= 0) {
+        // split-count only needs the CNF encoding below; skip the MILP extended-weight search.
+        extWeighted_.clear();
+    }
     else {
         if (len <= 4) {
             SboxExC sboxExC(name_, int(pow(2, int(sqrt(sbox_.size()))) / 2), ddtProb_);
@@ -245,6 +257,9 @@ void SboxM::pattern_ext() {
             }
         }
     }
+
+    if (splitPrecision_ >= 0 && mode_ == "DC")
+        split_count_encoding();
 
     std::ifstream file_extract;
     file_extract.open(file_path);
@@ -325,6 +340,11 @@ void SboxM::pattern_ext() {
                         }
                     } else {
                         poss += ddtProbEncode_[line[i]];
+                    }
+                    if (splitPrecision_ >= 0) {
+                        // split-count: input/output difference + unary integer bits + fractional flags
+                        poss_cnf = poss.substr(0, this->sboxInputSize_ + this->sboxOutputSize_) +
+                                   splitCode_.at(std::stoi(line[i]));
                     }
                     possT[poss] = 1;
                     possT_cnf[poss_cnf] = 1;
@@ -1025,3 +1045,93 @@ void SboxM::sbox_cnf_red_2() {
 
 }
 
+
+
+// ---------------------------------------------------------------------------
+// split-count probability encoding (ported from NewEasyBClin SATSboxModel)
+//
+// For every non-zero DDT count d the weight is w = n - log2(d).
+//  * power-of-two counts keep the exact integer weight;
+//  * other counts use floor_alpha(w) (truncate to `splitPrecision_` decimals),
+//    i.e. the paper's n - ceil_alpha(log2(d)); 2^(-weight) is then an upper
+//    bound of the real probability.
+// The scaled weight is split into
+//  * an integer part, encoded in unary: (integerBits - k) zeros followed by k ones;
+//  * a fractional part: one flag bit per distinct non-zero fractional value.
+// Example GIFT: count 6 -> 1.415 -> code 0011 (3 unary bits + 1 fraction bit).
+// PRESENT (counts 16/4/2) gives exactly the previous 000/011/111 encoding.
+// ---------------------------------------------------------------------------
+void SboxM::split_count_encoding() {
+    const int n = this->sboxInputSize_;
+
+    std::set<int> counts;
+    for (int c : this->ddtProb_)
+        if (c > 0) counts.insert(c);
+    if (counts.empty())
+        throw std::runtime_error("split-count: empty DDT for S-box " + name_);
+
+    auto isPow2 = [](int v) { return v > 0 && (v & (v - 1)) == 0; };
+    auto log2Int = [](int v) { int r = 0; while (v > 1) { v >>= 1; ++r; } return r; };
+
+    cnfApproximate_ = false;
+    for (int c : counts) cnfApproximate_ |= !isPow2(c);
+
+    int decimalScale = 1;
+    if (cnfApproximate_)
+        for (int i = 0; i < splitPrecision_; ++i) decimalScale *= 10;
+
+    std::map<int, int> targets; // count -> scaled (truncated) weight
+    for (int c : counts) {
+        int target;
+        if (isPow2(c)) {
+            target = (n - log2Int(c)) * decimalScale;
+        } else {
+            const long double weight = n - std::log2(static_cast<long double>(c));
+            target = static_cast<int>(std::floor(std::nextafter(
+                    weight * decimalScale, -std::numeric_limits<long double>::infinity())));
+        }
+        if (target < 0)
+            throw std::runtime_error("split-count: negative weight for S-box " + name_);
+        targets[c] = target;
+    }
+
+    int integerBits = 0;
+    std::set<int> fractions;
+    for (const auto &entry : targets) {
+        integerBits = std::max(integerBits, entry.second / decimalScale);
+        if (const int fraction = entry.second % decimalScale) fractions.insert(fraction);
+    }
+
+    std::vector<int> weights(integerBits, decimalScale);
+    weights.insert(weights.end(), fractions.begin(), fractions.end());
+
+    splitCode_.clear();
+    for (const auto &entry : targets) {
+        const int integer = entry.second / decimalScale;
+        std::string code(integerBits - integer, '0');
+        code.append(integer, '1');
+        for (int fraction : fractions)
+            code.push_back(fraction == entry.second % decimalScale ? '1' : '0');
+        splitCode_[entry.first] = code;
+    }
+
+    // Reduce the common factor of the scale and all coefficients.
+    int g = decimalScale;
+    for (int w : weights) g = std::gcd(g, w);
+    cnfWeightScale_ = decimalScale / g;
+    for (int &w : weights) w /= g;
+    cnfWeights_ = weights;
+    weightnum_cnf = static_cast<int>(weights.size());
+
+    if (this->sboxInputSize_ + this->sboxOutputSize_ + weightnum_cnf > 2 * SBOX_LENGTH - 2)
+        throw std::runtime_error("split-count: extended S-box truth table of " + name_ +
+                                 " is too wide for the CNF enumeration");
+
+    std::cout << "[split-count] S-box " << name_ << " : weight_scale " << cnfWeightScale_
+              << ", approximate " << cnfApproximate_ << ", coefficients";
+    for (int w : cnfWeights_) std::cout << " " << w;
+    std::cout << std::endl;
+    for (const auto &entry : splitCode_)
+        std::cout << "[split-count]   count " << entry.first << " -> code " << entry.second
+                  << " (weight " << static_cast<double>(targets[entry.first]) / decimalScale << ")" << std::endl;
+}

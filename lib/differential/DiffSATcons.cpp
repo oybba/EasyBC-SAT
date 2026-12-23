@@ -959,6 +959,12 @@ void DiffSATcons::BoundingConditionCase2(
     int n = sbox_vector.size();
 
 
+    if (m < 0) {
+        scons << "0\n";
+        ++clauseCounter;
+        scons.close();
+        return;
+    }
 
     // Case2 要求：
     // 0 < e1 < e2 < n

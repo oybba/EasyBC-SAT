@@ -22,9 +22,6 @@ INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/util)
 INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}/data)
 INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}/z3/include)
 
-INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/truncatedDifferential)
-INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/truncatedDifferentialBPT)
-INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/include/branchingPropertyTable)
 
 INCLUDE_DIRECTORIES(/home/ouyang/cadical/src/)
 INCLUDE_DIRECTORIES(/home/ouyang/pblib/pblib/)
@@ -95,30 +92,13 @@ ADD_EXECUTABLE(EasyBC
         lib/differential/DiffSBMILP.cpp
         lib/differential/DiffSWMILP.cpp
         lib/differential/DiffMILPcons.cpp
-        include/truncatedDifferential/TruncatedDiffMILPcons.h
-        include/truncatedDifferential/TruncatedDiffSBMILP.h
-        include/truncatedDifferential/TruncatedDiffSWMILP.h
-        lib/truncatedDifferential/TruncatedDiffMILPcons.cpp
-        lib/truncatedDifferential/TruncatedDiffSBMILP.cpp
-        lib/truncatedDifferential/TruncatedDiffSWMILP.cpp
-        include/truncatedDifferentialBPT/TruncDiffBPTMILPcons.h
-        include/truncatedDifferentialBPT/TruncDiffBPTSBMILP.h
-        include/truncatedDifferentialBPT/TruncDiffBPTSWMILP.h
-        lib/truncatedDifferentialBPT/TruncDiffBPTMILPcons.cpp
-        lib/truncatedDifferentialBPT/TruncDiffBPTSBMILP.cpp
-        lib/truncatedDifferentialBPT/TruncDiffBPTSWMILP.cpp
-        include/branchingPropertyTable/BranchingPropertyTableCalculator.h
-        lib/branchingPropertyTable/BranchingPropertyTableCalculator.cpp
-        lib/branchingPropertyTable/BPTReduction.cpp
-        include/branchingPropertyTable/BPTReduction.h
-        lib/branchingPropertyTable/BPTCheck.cpp
-        include/branchingPropertyTable/BPTCheck.h
         include/differential/DiffSATcons.h
         lib/differential/DiffSATcons.cpp
         lib/differential/DiffSWSAT.cpp
         include/differential/DiffSWSAT.h
         include/differential/DiffSBSAT.h
         lib/differential/DiffSBSAT.cpp
+        lib/differential/DiffSBSATSplit.cpp
 
 )
 

@@ -17,6 +17,7 @@
 #include <string>
 #include <sstream>
 #include <filesystem>
+#include <map>
 
 namespace fs = std::filesystem;
 
@@ -51,7 +52,16 @@ private:
     std::vector<std::string> possPm_cnf;
     std::vector<std::string> impossPm_cnf;
     //权重数量
-    int weightnum_cnf;
+    int weightnum_cnf = 0;
+
+    // split-count (SAT DC, ported from NewEasyBClin):
+    // integer part of -log2(p) in unary bits + one flag bit per distinct non-zero fractional part.
+    // Physical weight = sum(cnfWeights_[i] * bit[i]) / cnfWeightScale_.
+    int splitPrecision_ = -1;           // < 0: split-count disabled
+    int cnfWeightScale_ = 1;
+    bool cnfApproximate_ = false;       // some DDT count is not a power of two
+    std::vector<int> cnfWeights_;
+    std::map<int, std::string> splitCode_; // non-zero DDT count -> probability bits
 
     std::string sageInPath_;
     std::string sageOutPath_;
@@ -62,6 +72,8 @@ private:
 public:
     SboxM(std::string name, std::vector<int> sbox, std::string mode);
     SboxM(std::string name, std::vector<int> sbox, std::string mode,std::string method);
+    // splitPrecision >= 0 enables the split-count encoding for SAT DC models.
+    SboxM(std::string name, std::vector<int> sbox, std::string mode, std::string method, int splitPrecision);
     SboxM(std::string name, std::string mode);
 
     void ddt_gen();
@@ -85,6 +97,8 @@ public:
 
     void sbox_cnf_red_2();
 
+    void split_count_encoding();
+
     void set_name(std::string name) { this->name_ = name;}
     std::string get_name() {return name_;}
     std::string get_ddt() {return ddtPath_;}
@@ -100,6 +114,12 @@ public:
 
     std::vector<std::vector<int>> get_sboxCnf(){return sboxCnf;}
     int get_weightnum_cnf() {return weightnum_cnf;}
+
+    bool is_split_count() const {return splitPrecision_ >= 0;}
+    std::vector<int> get_cnf_weights() {return cnfWeights_;}
+    int get_cnf_weight_scale() const {return cnfWeightScale_;}
+    bool get_cnf_approximate() const {return cnfApproximate_;}
+    std::map<int, std::string> get_split_codes() {return splitCode_;}
 
 
     float getSboxMDP() {

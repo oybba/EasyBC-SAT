@@ -1,9 +1,0 @@
-9
-../benchmarks/WordWise/Midori64.cl
-w
-truncBPTcryptanalysis
-1
-startRound
-1
-endRound
-6

@@ -80,6 +80,8 @@ void DiffSBSAT::MGR() {
                 solver_incre();
             } else if (this->solverch == "incre_bs") {
                 solver_incre_bs();
+            } else if (this->solverch == "split") {
+                solver_split(false);
             } else {
                 //solver();
                 solver_para();
@@ -118,6 +120,8 @@ void DiffSBSAT::MGR() {
 
         }
 
+        else if (this->target == "evaluation" and this->solverch == "split")
+            solver_split(true);
         else if (this->target == "evaluation")
             evaluation();
         else
@@ -131,7 +135,7 @@ void DiffSBSAT::MGR() {
                 fResults << " ***************** FINAL RESULTS ***************** \n\n";
                 for (int j = 0; j < this->finalResults.size(); ++j) {
                     fResults << "Results Of " << j + 1 << " Rounds : \n";
-                    fResults << "\tObj : " << this->finalResults[j] << "\n";
+                    fResults << "\tObj : " << (isSplitCount() ? splitWeightText(this->finalResults[j]) : std::to_string(this->finalResults[j])) << "\n";
                     fResults << "\tclockTime : " << this->finalClockTime[j] << "\n";
                     fResults << "\ttimeTime : " << this->finalTimeTime[j] << "\n\n";
 
@@ -203,7 +207,7 @@ void DiffSBSAT::MGR() {
         std::cout << "\n ***************** FINAL RESULTS ***************** " << std::endl;
         for (int i = 0; i < this->finalResults.size(); ++i) {
             std::cout << "Results Of " << i + 1 << " Rounds : " << std::endl;
-            std::cout << "\tObj : " << this->finalResults[i] << std::endl;
+            std::cout << "\tObj : " << (isSplitCount() ? splitWeightText(this->finalResults[i]) : std::to_string(this->finalResults[i])) << std::endl;
             std::cout << "\tclockTime : " << this->finalClockTime[i] << std::endl;
             std::cout << "\ttimeTime : " << this->finalTimeTime[i] << std::endl << std::endl;
             if (this->solverch == "unsat" || this->solverch == "bs") {
@@ -816,29 +820,7 @@ void DiffSBSAT::solver_para(){
                                             countProbability, clauseCounter);
 
 
-            // PB2CNF pb2cnf;
-            // vector<int64_t> weights;
-            // vector< int32_t > literals(dp_weight.begin(), dp_weight.end());
-            // for (int i = 0; i < dp_weight.size(); i += this->sboxExtWeighted.size()) {
-            //     for (int j = 0; j < this->sboxExtWeighted.size(); j++) {
-            //         weights.push_back(this->sboxExtWeighted[j]);
-            //     }
-            // }
-            // int32_t firstFreshVariable = this->xCounter;
-            // vector<vector<int32_t>> formula;
-            // this->xCounter = pb2cnf.encodeLeq(weights, literals, countProbability, formula, firstFreshVariable) + 1;
-            // std::ofstream scons(this->modelPath, std::ios::app);
-            // if (!scons) {
-            //     std::cout << "Wrong file path of sequentialEncoding ! " << std::endl;
-            // }else {
-            //     for (const auto& clause : formula) {
-            //         for (int32_t lit : clause) scons << lit << " ";
-            //         scons << "0\n";
-            //         this->clauseCounter++;
-            //     }
-            //
-            // }
-            // scons.close();
+
         }
 
         if (this->speedup2) {
@@ -1052,53 +1034,57 @@ void DiffSBSAT::solver_para(){
         }
 
         //边界条件
-        if (this->speedup2) {
-            PB2CNF pb2cnf;
-            vector<int64_t> weights;
-            vector<int32_t> literals;
-            vector<vector<int32_t> > formula;
-            if (this->mode == "AS") {
-                std::ofstream target(this->modelPath, std::ios::app);
-                // // 第一组约束
-                // for (int i = 0; i < this->finalResults.size(); ++i) {
-                //     // 从后向前生成约束
-                //     for (int j = this->currentRound - i-1; j < this->currentRound; ++j) {
-                //         // 处理每轮的A计数器
-                //         for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
-                //             weights.push_back(1);
-                //             literals.push_back(AtoSbox[allRoundACounters[j][k]]);
-                //         }
-                //     }
-                //     xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
-                // }
-                // for (const auto& clause : formula) {
-                //     for (int32_t lit : clause) target << lit << " ";
-                //     target << "0\n";
-                //     clauseCounter++;
-                // }
-                // weights.clear();
-                // literals.clear();
-                // 第二组约束
-                for (int i = 0; i < this->finalResults.size(); ++i) {
-                    //todo 为什么j要这样循环啊
-                    for (int j = 0; j < i + 1; ++j) {
-                        for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
-                            weights.push_back(1);
-                            literals.push_back(AtoSbox[allRoundACounters[j][k]]);
-                        }
-                    }
-                    xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
-                }
-                for (const auto& clause : formula) {
-                    for (int32_t lit : clause) target << lit << " ";
-                    target << "0\n";
-                    clauseCounter++;
-                }
-                weights.clear();
-                literals.clear();
-                target.close();
-            }
-        }
+        // if (this->speedup2) {
+        //     PB2CNF pb2cnf;
+        //     vector<int64_t> weights;
+        //     vector<int32_t> literals;
+        //     vector<vector<int32_t> > formula;
+        //     if (this->mode == "AS") {
+        //         std::ofstream target(this->modelPath, std::ios::app);
+        //         // // 第一组约束
+        //         // for (int i = 0; i < this->finalResults.size(); ++i) {
+        //         //     // 从后向前生成约束
+        //         //     for (int j = this->currentRound - i-1; j < this->currentRound; ++j) {
+        //         //         // 处理每轮的A计数器
+        //         //         for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
+        //         //             weights.push_back(1);
+        //         //             literals.push_back(AtoSbox[allRoundACounters[j][k]]);
+        //         //         }
+        //         //     }
+        //         //     xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
+        //         // }
+        //         // for (const auto& clause : formula) {
+        //         //     for (int32_t lit : clause) target << lit << " ";
+        //         //     target << "0\n";
+        //         //     clauseCounter++;
+        //         // }
+        //         // weights.clear();
+        //         // literals.clear();
+        //         // 第二组约束
+        //         for (int i = 0; i < this->finalResults.size(); ++i) {
+        //             //todo 为什么j要这样循环啊
+        //             for (int j = 0; j < i + 1; ++j) {
+        //                 for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
+        //                     weights.push_back(1);
+        //                     literals.push_back(AtoSbox[allRoundACounters[j][k]]);
+        //                 }
+        //             }
+        //             xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
+        //         }
+        //         for (const auto& clause : formula) {
+        //             for (int32_t lit : clause) target << lit << " ";
+        //             target << "0\n";
+        //             clauseCounter++;
+        //         }
+        //         weights.clear();
+        //         literals.clear();
+        //         target.close();
+        //     }
+        // }
+        //
+
+
+
 
         std::ifstream file;
         file.open(this->modelPath);
@@ -1140,6 +1126,8 @@ void DiffSBSAT::solver_para(){
                                  "-solution.out";
         std::string command = "/usr/local/bin/kissat --time=86400 " + this->modelPath + " > " + rasolution;
 
+
+        //system(("/usr/local/bin/cadical -t 86400 " + this->modelPath + " > " + rasolution).c_str());
         //mallob
         system(("/usr/local/bin/mallob -mono=" + this->modelPath +" -t=16 " + " > " + rasolution).c_str());
 
@@ -1452,305 +1440,220 @@ void DiffSBSAT::solver_BS() {
                                             as_mid, clauseCounter);
         }
 
-        // if (this->speedup2) {
-        //     if (this->mode == "AS") {
-        //
-        //         //case1
-        //          int num = 0;
-        //          int e2;
-        //          for (int i = 0; i < this->finalResults.size(); ++i) {
-        //              // 把第 i 轮的 S-box 数量累加进去
-        //              num += this->allRoundACounters[i].size();
-        //              e2 = AtoSbox.size() - num;
-        //
-        //              int m = as_mid - this->finalResults[i];
-        //
-        //              DiffSATcons::BoundingConditionCase1(
-        //                  this->modelPath,
-        //                  AtoSbox,
-        //                  auxiliary_var_u,
-        //                  e2,
-        //                  m,
-        //                  clauseCounter
-        //              );
-        //          }
-        //
-        //          //case3
-        //          int prefixNum = 0;
-        //
-        //          for (int i = 0; i < this->finalResults.size(); ++i) {
-        //              prefixNum += this->allRoundACounters[i].size();
-        //
-        //              int e1 = prefixNum;
-        //              int m = as_mid - this->finalResults[i];
-        //
-        //              DiffSATcons::BoundingConditionCase3(
-        //                  this->modelPath,
-        //                  AtoSbox,
-        //                  auxiliary_var_u,
-        //                  e1,
-        //                  m,
-        //                  as_mid,
-        //                  clauseCounter
-        //              );
-        //          }
-        //
-        //          // ----------------------------
-        //          // Case2:
-        //          // sum_{e1}^{e2-1} x_i <= m
-        //          //
-        //          // 左边排除若干轮，右边也排除若干轮，
-        //          // 中间区间最多只能有：
-        //          // as_mid - leftBound - rightBound
-        //          // 个 active S-box
-        //          // ----------------------------
-        //          int n = this->AtoSbox.size();
-        //          int boundNum = this->finalResults.size();
-        //          std::vector<int> prefixCount(boundNum, 0);
-        //          std::vector<int> suffixCount(boundNum, 0);
-        //
-        //          int tmp = 0;
-        //          for (int i = 0; i < boundNum; ++i) {
-        //              tmp += this->allRoundACounters[i].size();
-        //              suffixCount[i] = tmp;
-        //          }
-        //
-        //          tmp = 0;
-        //          for (int i = 0; i < boundNum; ++i) {
-        //              int roundIndex = boundNum- 1 - i;
-        //              tmp += this->allRoundACounters[roundIndex].size();
-        //              prefixCount[i] = tmp;
-        //          }
-        //
-        //          for (int left = 0; left < boundNum; ++left) {
-        //              int e1 = prefixCount[left];
-        //              int leftBound = this->finalResults[left];
-        //
-        //              for (int right = 0; right < boundNum; ++right) {
-        //                  int e2 = n - suffixCount[right];
-        //                  int rightBound = this->finalResults[right];
-        //
-        //                  if (e1 <= 0) {
-        //                      continue;
-        //                  }
-        //
-        //                  if (e2 >= n) {
-        //                      continue;
-        //                  }
-        //
-        //                  if (e1 >= e2) {
-        //                      continue;
-        //                  }
-        //
-        //                  int m = as_mid - leftBound - rightBound;
-        //
-        //                  DiffSATcons::BoundingConditionCase2(
-        //                      this->modelPath,
-        //                      AtoSbox,
-        //                      auxiliary_var_u,
-        //                      e1,
-        //                      e2,
-        //                      m,
-        //                      as_mid,
-        //                      clauseCounter
-        //                  );
-        //              }
-        //         }
-        //     }
-        //     else if (this->mode == "DC") {
-        //         //case1
-        //          int num = 0;
-        //          int e2;
-        //          for (int i = 0; i < this->finalResults.size(); ++i) {
-        //              // 把第 i 轮的 S-box 数量累加进去
-        //              num += this->allRoundPCounters[i].size();
-        //              e2 = dp_weight.size() - num;
-        //
-        //              int m = as_mid - this->finalResults[i];
-        //
-        //              DiffSATcons::BoundingConditionCase1(
-        //                  this->modelPath,
-        //                  dp_weight,
-        //                  auxiliary_var_u,
-        //                  e2,
-        //                  m,
-        //                  clauseCounter
-        //              );
-        //          }
-        //
-        //          //case3
-        //          int prefixNum = 0;
-        //
-        //          for (int i = 0; i < this->finalResults.size(); ++i) {
-        //              prefixNum += this->allRoundPCounters[i].size();
-        //
-        //              int e1 = prefixNum;
-        //              int m = as_mid - this->finalResults[i];
-        //
-        //              DiffSATcons::BoundingConditionCase3(
-        //                  this->modelPath,
-        //                  dp_weight,
-        //                  auxiliary_var_u,
-        //                  e1,
-        //                  m,
-        //                  as_mid,
-        //                  clauseCounter
-        //              );
-        //          }
-        //
-        //          // ----------------------------
-        //          // Case2:
-        //          // sum_{e1}^{e2-1} x_i <= m
-        //          //
-        //          // 左边排除若干轮，右边也排除若干轮，
-        //          // 中间区间最多只能有：
-        //          // as_mid - leftBound - rightBound
-        //          // 个 active S-box
-        //          // ----------------------------
-        //          int n = this->dp_weight.size();
-        //          int boundNum = this->finalResults.size();
-        //          std::vector<int> prefixCount(boundNum, 0);
-        //          std::vector<int> suffixCount(boundNum, 0);
-        //
-        //          int tmp = 0;
-        //          for (int i = 0; i < boundNum; ++i) {
-        //              tmp += this->allRoundPCounters[i].size();
-        //              suffixCount[i] = tmp;
-        //          }
-        //
-        //          tmp = 0;
-        //          for (int i = 0; i < boundNum; ++i) {
-        //              int roundIndex = boundNum- 1 - i;
-        //              tmp += this->allRoundPCounters[roundIndex].size();
-        //              prefixCount[i] = tmp;
-        //          }
-        //
-        //          for (int left = 0; left < boundNum; ++left) {
-        //              int e1 = prefixCount[left];
-        //              int leftBound = this->finalResults[left];
-        //
-        //              for (int right = 0; right < boundNum; ++right) {
-        //                  int e2 = n - suffixCount[right];
-        //                  int rightBound = this->finalResults[right];
-        //
-        //                  if (e1 <= 0) {
-        //                      continue;
-        //                  }
-        //
-        //                  if (e2 >= n) {
-        //                      continue;
-        //                  }
-        //
-        //                  if (e1 >= e2) {
-        //                      continue;
-        //                  }
-        //
-        //                  int m = as_mid - leftBound - rightBound;
-        //
-        //                  DiffSATcons::BoundingConditionCase2(
-        //                      this->modelPath,
-        //                      dp_weight,
-        //                      auxiliary_var_u,
-        //                      e1,
-        //                      e2,
-        //                      m,
-        //                      as_mid,
-        //                      clauseCounter
-        //                  );
-        //              }
-        //         }
-        //     }
-        // }
+        if (this->speedup2) {
+            if (this->mode == "AS") {
 
+                //case1
+                 int num = 0;
+                 int e2;
+                 for (int i = 0; i < this->finalResults.size(); ++i) {
+                     // 把第 i 轮的 S-box 数量累加进去
+                     num += this->allRoundACounters[i].size();
+                     e2 = AtoSbox.size() - num;
 
+                     int m = as_mid - this->finalResults[i];
 
+                     DiffSATcons::BoundingConditionCase1(
+                         this->modelPath,
+                         AtoSbox,
+                         auxiliary_var_u,
+                         e2,
+                         m,
+                         clauseCounter
+                     );
+                 }
 
-        //边界条件
+                 //case3
+                 int prefixNum = 0;
 
-        PB2CNF pb2cnf;
-        vector<int64_t> weights;
-        vector<int32_t> literals;
-        vector<vector<int32_t> > formula;
-        if (this->mode == "AS") {
-            std::ofstream target(this->modelPath, std::ios::app);
-            // // 第一组约束
-            // for (int i = 0; i < this->finalResults.size(); ++i) {
-            //     // 从后向前生成约束
-            //     for (int j = this->currentRound - i-1; j < this->currentRound; ++j) {
-            //         // 处理每轮的A计数器
-            //         for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
-            //             weights.push_back(1);
-            //             literals.push_back(AtoSbox[allRoundACounters[j][k]]);
-            //         }
-            //     }
-            //     xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
-            // }
-            // for (const auto& clause : formula) {
-            //     for (int32_t lit : clause) target << lit << " ";
-            //     target << "0\n";
-            //     clauseCounter++;
-            // }
-            // weights.clear();
-            // literals.clear();
-            // 第二组约束
-            for (int i = 0; i < this->finalResults.size(); ++i) {
-                //todo 为什么j要这样循环啊
-                for (int j = 0; j < i + 1; ++j) {
-                    for (int k = 0; k < this->allRoundACounters[j].size(); ++k) {
-                        weights.push_back(1);
-                        literals.push_back(AtoSbox[allRoundACounters[j][k]]);
-                    }
+                 for (int i = 0; i < this->finalResults.size(); ++i) {
+                     prefixNum += this->allRoundACounters[i].size();
+
+                     int e1 = prefixNum;
+                     int m = as_mid - this->finalResults[i];
+
+                     DiffSATcons::BoundingConditionCase3(
+                         this->modelPath,
+                         AtoSbox,
+                         auxiliary_var_u,
+                         e1,
+                         m,
+                         as_mid,
+                         clauseCounter
+                     );
+                 }
+
+                 // ----------------------------
+                 // Case2:
+                 // sum_{e1}^{e2-1} x_i <= m
+                 //
+                 // 左边排除若干轮，右边也排除若干轮，
+                 // 中间区间最多只能有：
+                 // as_mid - leftBound - rightBound
+                 // 个 active S-box
+                 // ----------------------------
+                 int n = this->AtoSbox.size();
+                 int boundNum = this->finalResults.size();
+                 std::vector<int> prefixCount(boundNum, 0);
+                 std::vector<int> suffixCount(boundNum, 0);
+
+                 int tmp = 0;
+                 for (int i = 0; i < boundNum; ++i) {
+                     tmp += this->allRoundACounters[i].size();
+                     suffixCount[i] = tmp;
+                 }
+
+                 tmp = 0;
+                 for (int i = 0; i < boundNum; ++i) {
+                     int roundIndex = boundNum- 1 - i;
+                     tmp += this->allRoundACounters[roundIndex].size();
+                     prefixCount[i] = tmp;
+                 }
+
+                 for (int left = 0; left < boundNum; ++left) {
+                     int e1 = prefixCount[left];
+                     int leftBound = this->finalResults[left];
+
+                     for (int right = 0; right < boundNum; ++right) {
+                         int e2 = n - suffixCount[right];
+                         int rightBound = this->finalResults[right];
+
+                         if (e1 <= 0) {
+                             continue;
+                         }
+
+                         if (e2 >= n) {
+                             continue;
+                         }
+
+                         if (e1 >= e2) {
+                             continue;
+                         }
+
+                         int m = as_mid - leftBound - rightBound;
+
+                         DiffSATcons::BoundingConditionCase2(
+                             this->modelPath,
+                             AtoSbox,
+                             auxiliary_var_u,
+                             e1,
+                             e2,
+                             m,
+                             as_mid,
+                             clauseCounter
+                         );
+                     }
                 }
-                xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
             }
-            for (const auto &clause: formula) {
-                for (int32_t lit: clause) target << lit << " ";
-                target << "0\n";
-                clauseCounter++;
-            }
-            weights.clear();
-            literals.clear();
-            target.close();
-        } else if (this->mode == "DC") {
-            std::ofstream target(this->modelPath, std::ios::app);
-            // 第一组约束
-            // for (int i = 0; i < this->finalResults.size(); ++i) {
-            //     // 从后向前生成约束
-            //     for (int j = this->currentRound - i-1; j < this->currentRound; ++j) {
-            //         // 处理每轮的A计数器
-            //         for (int k = 0; k < this->allRoundPCounters[j].size(); ++k) {
-            //             weights.push_back(1);
-            //             literals.push_back(dp_weight[allRoundPCounters[j][k]]);
-            //         }
-            //     }
-            //     xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
-            // }
-            // for (const auto& clause : formula) {
-            //     for (int32_t lit : clause) target << lit << " ";
-            //     target << "0\n";
-            //     clauseCounter++;
-            // }
-            // weights.clear();
-            // literals.clear();
+            else if (this->mode == "DC") {
+                //case1
+                 int num = 0;
+                 int e2;
+                 for (int i = 0; i < this->finalResults.size(); ++i) {
+                     // 把第 i 轮的 S-box 数量累加进去
+                     num += this->allRoundPCounters[i].size();
+                     e2 = dp_weight.size() - num;
 
-            for (int i = 0; i < this->finalResults.size(); ++i) {
-                for (int j = 0; j < i + 1; ++j) {
-                    for (int k = 0; k < this->allRoundPCounters[j].size(); ++k) {
-                        weights.push_back(1);
-                        literals.push_back(dp_weight[allRoundPCounters[j][k]]);
-                    }
+                     int m = as_mid - this->finalResults[i];
+
+                     DiffSATcons::BoundingConditionCase1(
+                         this->modelPath,
+                         dp_weight,
+                         auxiliary_var_u,
+                         e2,
+                         m,
+                         clauseCounter
+                     );
+                 }
+
+                 //case3
+                 int prefixNum = 0;
+
+                 for (int i = 0; i < this->finalResults.size(); ++i) {
+                     prefixNum += this->allRoundPCounters[i].size();
+
+                     int e1 = prefixNum;
+                     int m = as_mid - this->finalResults[i];
+
+                     DiffSATcons::BoundingConditionCase3(
+                         this->modelPath,
+                         dp_weight,
+                         auxiliary_var_u,
+                         e1,
+                         m,
+                         as_mid,
+                         clauseCounter
+                     );
+                 }
+
+                 // ----------------------------
+                 // Case2:
+                 // sum_{e1}^{e2-1} x_i <= m
+                 //
+                 // 左边排除若干轮，右边也排除若干轮，
+                 // 中间区间最多只能有：
+                 // as_mid - leftBound - rightBound
+                 // 个 active S-box
+                 // ----------------------------
+                 int n = this->dp_weight.size();
+                 int boundNum = this->finalResults.size();
+                 std::vector<int> prefixCount(boundNum, 0);
+                 std::vector<int> suffixCount(boundNum, 0);
+
+                 int tmp = 0;
+                 for (int i = 0; i < boundNum; ++i) {
+                     tmp += this->allRoundPCounters[i].size();
+                     suffixCount[i] = tmp;
+                 }
+
+                 tmp = 0;
+                 for (int i = 0; i < boundNum; ++i) {
+                     int roundIndex = boundNum- 1 - i;
+                     tmp += this->allRoundPCounters[roundIndex].size();
+                     prefixCount[i] = tmp;
+                 }
+
+                 for (int left = 0; left < boundNum; ++left) {
+                     int e1 = prefixCount[left];
+                     int leftBound = this->finalResults[left];
+
+                     for (int right = 0; right < boundNum; ++right) {
+                         int e2 = n - suffixCount[right];
+                         int rightBound = this->finalResults[right];
+
+                         if (e1 <= 0) {
+                             continue;
+                         }
+
+                         if (e2 >= n) {
+                             continue;
+                         }
+
+                         if (e1 >= e2) {
+                             continue;
+                         }
+
+                         int m = as_mid - leftBound - rightBound;
+
+                         DiffSATcons::BoundingConditionCase2(
+                             this->modelPath,
+                             dp_weight,
+                             auxiliary_var_u,
+                             e1,
+                             e2,
+                             m,
+                             as_mid,
+                             clauseCounter
+                         );
+                     }
                 }
-                xCounter = pb2cnf.encodeGeq(weights, literals, finalResults[i], formula, xCounter) + 1;
             }
-            for (const auto &clause: formula) {
-                for (int32_t lit: clause) target << lit << " ";
-                target << "0\n";
-                clauseCounter++;
-            }
-            weights.clear();
-            literals.clear();
-            target.close();
         }
+
+
+
+
+
 
 
         std::ifstream file;
@@ -3214,6 +3117,7 @@ void DiffSBSAT::ANDandORGenModel(const ThreeAddressNodePtr &left, const ThreeAdd
         DiffSATcons::bAndOr(this->modelPath, inputIdx1, inputIdx2, outputIdx,clauseCounter);
     else if (mode == "DC") {
         dp_weight.push_back(xCounter);
+        if (isSplitCount()) dp_weight_value.push_back(this->weightScale);
         DiffSATcons::bAndOr_dp(this->modelPath, inputIdx1, inputIdx2, outputIdx, xCounter,clauseCounter);
         xCounter++;
         PCounter++;
@@ -3265,14 +3169,17 @@ void DiffSBSAT::SboxGenModel(const ThreeAddressNodePtr &sbox, const ThreeAddress
         }*/
     } else if (this->mode == "DC") {
         std::vector<int> weight_idx;
-        for (int i = 0;i < this->sbox_weight_num;i++) {
+        const int weightNum = isSplitCount() ? this->sboxWeightNum[sbox->getNodeName()] : this->sbox_weight_num;
+        for (int i = 0;i < weightNum;i++) {
             this->dp_weight.push_back(xCounter);
+            if (isSplitCount()) this->dp_weight_value.push_back(this->sboxBitWeights[sbox->getNodeName()][i]);
             weight_idx.push_back(xCounter);
             xCounter++;
-        }
 
+        }
+        this->PCounter += weightNum;
         DiffSATcons::bSbox_dp(this->modelPath, inputIdx, outputIdx, this->sboxCnf[sbox->getNodeName()],weight_idx,
-            this->sbox_weight_num,sboxIfInjective[sbox->getNodeName()],clauseCounter);
+            weightNum,sboxIfInjective[sbox->getNodeName()],clauseCounter);
 
         weight_idx.clear();
 
@@ -3719,8 +3626,13 @@ void DiffSBSAT::ADDandMINUSGenModel(vector<ThreeAddressNodePtr> &input1, vector<
         else
             assert(false);
     } else if (this->mode == "DC") {
-        if (AddOrMinus == 1)
+        if (AddOrMinus == 1) {
             DiffSATcons::bAdd_dp(this->modelPath, inputIdx1, inputIdx2, outputIdx, this->dp_weight, xCounter, clauseCounter,PCounter);
+            // every modular-addition probability bit costs one integer unit
+            if (isSplitCount())
+                while (this->dp_weight_value.size() < this->dp_weight.size())
+                    this->dp_weight_value.push_back(this->weightScale);
+        }
         /*else if (AddOrMinus == 2)
             DiffMILPcons::dAddC(this->modelPath, outputIdx, inputIdx2, inputIdx1, this->ARXineqs, dCounter, PCounter);
         */

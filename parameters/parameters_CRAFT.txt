@@ -1,9 +1,0 @@
-9
-../benchmarks/WordWise/CRAFT.cl
-w
-truncBPTcryptanalysis
-4
-startRound
-1
-endRound
-11

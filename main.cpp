@@ -9,10 +9,6 @@
 
 #include "differential/DiffSWSAT.h"
 #include "differential/DiffSBSAT.h"
-#include "truncatedDifferential/TruncatedDiffSBMILP.h"
-#include "truncatedDifferential/TruncatedDiffSWMILP.h"
-#include "truncatedDifferentialBPT/TruncDiffBPTSWMILP.h"
-#include "truncatedDifferentialBPT/TruncDiffBPTSBMILP.h"
 
 //外部函数，用于解析输入文件并生成抽象语法树（AST）。 在最开始调用，解析cl文件
 extern int yyparse();
@@ -231,6 +227,7 @@ void MILPMGR(std::vector<std::string> params) {
 
     int startRound = 1, endRound = 10, timer = 3600 * 24, threadsNum = 16, totalRoundNum = 0;
     int evaluationSize = 0;
+    int splitPrecision = 3; // decimals kept for non-integer S-box weights (dpsat_split)
     for (int i = 5; i < std::stoi(params[0]); i = i + 2) {
         if (params[i] == "startRound") {
             startRound = std::stoi(params[i + 1]);
@@ -244,6 +241,12 @@ void MILPMGR(std::vector<std::string> params) {
             totalRoundNum = std::stoi(params[i + 1]);
         } else if (params[i] == "evaluationSize") {
             evaluationSize = std::stoi(params[i + 1]);
+        } else if (params[i] == "precision") {
+            splitPrecision = std::stoi(params[i + 1]);
+            if (splitPrecision < 0 or splitPrecision > 6) {
+                std::cout << "the parameter 'precision' should be between 0 and 6 !" << std::endl;
+                assert(false);
+            }
         } else
             assert(false);
     }
@@ -251,7 +254,7 @@ void MILPMGR(std::vector<std::string> params) {
     std::string sboxModelingMode;//逐位和逐字是AS  d是扩展是DC
     if (params[2] == "w" or params[2] == "b" or params[2] == "wsat" or params[2] == "bsat" or params[2] == "bsat_ms" or params[2] == "bsat_incre" or params[2] == "bsat_incre_bs"
         or params[2] == "wsat_ms" or params[2] == "bsat_unsat" or params[2] == "wsat_unsat" or params[2] == "bsat_bs" or params[2] == "wsat_bs" or params[2] == "wsat_incre") sboxModelingMode = "AS";
-    else if (params[2] == "d" or params[2] == "dpsat" or params[2] == "dpsat_ms" or params[2] == "dpsat_unsat" or params[2] == "dpsat_bs" or params[2] == "dpsat_incre") sboxModelingMode = "DC";
+    else if (params[2] == "d" or params[2] == "dpsat" or params[2] == "dpsat_ms" or params[2] == "dpsat_unsat" or params[2] == "dpsat_bs" or params[2] == "dpsat_incre" or params[2] == "dpsat_split") sboxModelingMode = "DC";
     else
         assert(false);
 
@@ -261,129 +264,44 @@ void MILPMGR(std::vector<std::string> params) {
     }
 
     if (params[2] == "w") {
-        if (params[3] == "truncBPTcryptanalysis")
-        {
-            //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
-            //设置 Gurobi 优化器使用的线程数。
-            //设置reduction方法
-            TruncDiffBPTSWMILP sw(transformer.getProcedureHs(), params[3],std::stoi(params[4]));
-            sw.setGurobiTimer(timer);
-            sw.setGurobiThreads(threadsNum);
-            sw.setStartRound(startRound);
-            sw.setEndRound(endRound);
-            // if (params[3] == "cryptanalysis") {
+        DiffSWMILP sw(transformer.getProcedureHs(), params[3]);
+        sw.setGurobiTimer(timer);
+        sw.setGurobiThreads(threadsNum);
+        sw.setStartRound(startRound);
+        sw.setEndRound(endRound);
+        if (params[3] == "cryptanalysis") {
             sw.setILP();
-            // }
-            if (evaluationSize != 0)
-                sw.setEvaluationSize(evaluationSize);
-            sw.setTotalRoundNum(totalRoundNum);
-            sw.MGR();
         }
-        else if (params[3] == "cryptanalysisTruncatedDifferencial")
-        {
-            //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
-
-            //设置 Gurobi 优化器使用的线程数。
-            TruncatedDiffSWMILP sw(transformer.getProcedureHs(), params[3]);
-            sw.setGurobiTimer(timer);
-            sw.setGurobiThreads(threadsNum);
-            sw.setStartRound(startRound);
-            sw.setEndRound(endRound);
-            // if (params[3] == "cryptanalysis") {
-                sw.setILP();
-            // }
-            if (evaluationSize != 0)
-                sw.setEvaluationSize(evaluationSize);
-            sw.setTotalRoundNum(totalRoundNum);
-            sw.MGR();
-        }
-        else
-        {
-            DiffSWMILP sw(transformer.getProcedureHs(), params[3]);
-            sw.setGurobiTimer(timer);
-            sw.setGurobiThreads(threadsNum);
-            sw.setStartRound(startRound);
-            sw.setEndRound(endRound);
-            if (params[3] == "cryptanalysis") {
-                sw.setILP();
-            }
-            if (evaluationSize != 0)
-                sw.setEvaluationSize(evaluationSize);
-            sw.setTotalRoundNum(totalRoundNum);
-            sw.MGR();
-        }
-
+        if (evaluationSize != 0)
+            sw.setEvaluationSize(evaluationSize);
+        sw.setTotalRoundNum(totalRoundNum);
+        sw.MGR();
     }
     // bit-wise or extended bit-wise
     else if (params[2] == "b" or params[2] == "d") {
-        if (params[3] == "truncBPTcryptanalysis")
-        {
-            TruncDiffBPTSBMILP sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
-            //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
-            sb.setGurobiTimer(timer);
-            //设置 Gurobi 优化器使用的线程数。
-            sb.setGurobiThreads(threadsNum);
-            sb.setStartRound(startRound);
-            sb.setEndRound(endRound);
-
+        //初始化 DiffSBMILP 对象sb
+        // transformer.getProcedureHs()：获取经过转换的过程处理程序。
+        // params[3]：攻击或评估 cryptanalysis or evaluation
+        // sboxModelingMode：S盒建模模式 AS or DC
+        // std::stoi(params[4])：约简方法
+        DiffSBMILP sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
+        //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
+        sb.setGurobiTimer(timer);
+        //设置 Gurobi 优化器使用的线程数。
+        sb.setGurobiThreads(threadsNum);
+        sb.setStartRound(startRound);
+        sb.setEndRound(endRound);
+        sb.setMethod("milp");
+        if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();
             sb.setILP();
-
-            if (evaluationSize != 0)
-                sb.setEvaluationSize(evaluationSize);
-            sb.setTotalRoundNum(totalRoundNum);
-            //执行差分密码分析或评估的管理器函数。
-            sb.MGR();
         }
-        else if (params[3] == "cryptanalysisTruncatedDifferencial")
-        {
-            TruncatedDiffSBMILP sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
-            //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
-            sb.setGurobiTimer(timer);
-            //设置 Gurobi 优化器使用的线程数。
-            sb.setGurobiThreads(threadsNum);
-            sb.setStartRound(startRound);
-            sb.setEndRound(endRound);
-
-            sb.setSpeedUp1();
-            sb.setSpeedUp2();
-            sb.setILP();
-
-            if (evaluationSize != 0)
-                sb.setEvaluationSize(evaluationSize);
-            sb.setTotalRoundNum(totalRoundNum);
-            //执行差分密码分析或评估的管理器函数。
-            sb.MGR();
-        }
-        else
-        {
-            //初始化 DiffSBMILP 对象sb
-            // transformer.getProcedureHs()：获取经过转换的过程处理程序。
-            // params[3]：攻击或评估 cryptanalysis or evaluation
-            // sboxModelingMode：S盒建模模式 AS or DC
-            // std::stoi(params[4])：约简方法
-            // TruncatedDiffSBMILP sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
-            DiffSBMILP sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
-            //设置 Gurobi 优化器的最大运行时间（以秒为单位）。默认值为 3600 * 24 秒。
-            sb.setGurobiTimer(timer);
-            //设置 Gurobi 优化器使用的线程数。
-            sb.setGurobiThreads(threadsNum);
-            sb.setStartRound(startRound);
-            sb.setEndRound(endRound);
-            sb.setMethod("milp");
-            if (params[3] == "cryptanalysis") {
-                sb.setSpeedUp1();
-                sb.setSpeedUp2();
-                sb.setILP();
-            }
-            if (evaluationSize != 0)
-                sb.setEvaluationSize(evaluationSize);
-            sb.setTotalRoundNum(totalRoundNum);
-            //执行差分密码分析或评估的管理器函数。
-            sb.MGR();
-        }
-
+        if (evaluationSize != 0)
+            sb.setEvaluationSize(evaluationSize);
+        sb.setTotalRoundNum(totalRoundNum);
+        //执行差分密码分析或评估的管理器函数。
+        sb.MGR();
     }
 
 else if (params[2] == "wsat") {
@@ -559,6 +477,27 @@ else if (params[2] == "wsat") {
         sb.setEndRound(endRound);
         sb.setSolverch("incre_bs");
         sb.setMethod("sat");
+        if (params[3] == "cryptanalysis") {
+            sb.setSpeedUp1();
+            sb.setSpeedUp2();
+            sb.setILP();
+        }
+        if (evaluationSize != 0)
+            sb.setEvaluationSize(evaluationSize);
+        sb.setTotalRoundNum(totalRoundNum);
+        sb.MGR();
+    }
+    else if ( params[2] == "dpsat_split") {
+        // split-count SAT DC (ported from NewEasyBClin): unary integer weight bits plus one
+        // flag per fractional weight class, searched by count profiles; supports non-integer S-box weights.
+        DiffSBSAT sb(transformer.getProcedureHs(), params[3], sboxModelingMode, std::stoi(params[4]));
+        sb.setGurobiTimer(timer);
+        sb.setGurobiThreads(threadsNum);
+        sb.setStartRound(startRound);
+        sb.setEndRound(endRound);
+        sb.setSolverch("split");
+        sb.setMethod("sat");
+        sb.setSplitPrecision(splitPrecision);
         if (params[3] == "cryptanalysis") {
             sb.setSpeedUp1();
             sb.setSpeedUp2();

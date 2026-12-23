@@ -10,7 +10,6 @@
 
 #define SBOX_LENGTH 16
 #define CK_THD 16
-#define BPT_LENGTH 16
 
 #define DPATH "../data/"
 

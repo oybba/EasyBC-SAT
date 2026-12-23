@@ -9,28 +9,6 @@ startRound
 endRound
 1
 
-9
-../benchmarks/WordWise/SKINNY64.cl
-w
-truncBPTcryptanalysis
-1
-startRound
-1
-endRound
-1
-
-
-//截断wordwisebpt
-9
-../benchmarks/WordWise/TWINE.cl
-w
-truncBPTcryptanalysis
-1
-startRound
-1
-endRound
-10
-
 7
 ../benchmarks/BlockCipher/PRESENT.cl
 b
@@ -75,18 +53,7 @@ startRound
 endRound
 3
 
-截断差分密码分析：
-9
-../benchmarks/BlockCipher/PRESENT.cl
-b
-cryptanalysisTruncatedDifferencial
-1
-startRound
-1
-endRound
-3
-
-截断差分密码评估：
+bitwise 评估：
 17
 ../benchmarks/BlockCipher/PRESENT.cl
 b
@@ -133,14 +100,3 @@ totalRoundNum
 3
 evaluationSize
 64
-
-截断差分wordwise
-9
-../benchmarks/WordWise/LBlock.cl
-w
-cryptanalysisTruncatedDifferencial
-1
-startRound
-1
-endRound
-5
